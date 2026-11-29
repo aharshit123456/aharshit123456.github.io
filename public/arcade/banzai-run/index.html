@@ -356,7 +356,7 @@ function exitHill(){ field='main'; A=MAIN; addScore(500); flash('DOWN THE HILL',
   ball.x=300; ball.y=688; ball.vx=-1; ball.vy=3; }
 
 // ---- ball lifecycle ----
-function newBall(){ field='main'; A=MAIN; ball.x=417;ball.y=838;ball.vx=0;ball.vy=0;ball.spin=0;ball.stuckT=0; plunger=0; charging=false; state='launch'; }
+function newBall(){ field='main'; A=MAIN; ball.x=417;ball.y=838;ball.vx=0;ball.vy=0;ball.spin=0;ball.stuckT=0;ball.cfT=0;ball.cfx=ball.x;ball.cfy=ball.y; plunger=0; charging=false; state='launch'; }
 function launch(power){ ball.vy=-(18.5+power*5.0); ball.vx=0; state='play'; blip(140,0.2,'sawtooth',0.08); }
 function loseBall(){
   state='drain'; balls--; combo=0; mult=1; renderWheels(); blip(90,0.3,'sawtooth',0.08);
@@ -412,16 +412,28 @@ function update(){
   }
   ball.spin+=ball.vx*0.03;
 
-  // stuck-ball watchdog: no live ball should park in open space (center pit, wall seams)
+  // ball watchdog — frees a ball that parks OR oscillates trapped in a small pocket:
+  //   (a) dead spot  = near-zero speed in open space (center pit, wall seam)
+  //   (b) confinement = wedged between a flipper and a post, bouncing in place at speed
   if(state==='play'){
-    if(Math.hypot(ball.vx,ball.vy)<0.7){
+    if(Math.hypot(ball.vx,ball.vy)<0.7){            // (a) parked
       ball.stuckT=(ball.stuckT||0)+1;
-      if(ball.stuckT>80){                         // ~1.3s wedged → escalating shove
+      if(ball.stuckT>80){                           // ~1.3s → escalating shove
         const a=Math.random()*6.283, k=2.4+(ball.stuckT-80)*0.03;
-        ball.vx+=Math.cos(a)*k; ball.vy+=Math.abs(Math.sin(a))*k+0.8;  // slight downward bias
-        if(ball.stuckT>260) ball.stuckT=0;          // after a hard shove, start the clock over
+        ball.vx+=Math.cos(a)*k; ball.vy+=Math.abs(Math.sin(a))*k+0.8;
+        if(ball.stuckT>260) ball.stuckT=0;
       }
     } else ball.stuckT=0;
+    if(Math.abs(ball.x-(ball.cfx||0))<90 && Math.abs(ball.y-(ball.cfy||0))<90){  // (b) confined
+      ball.cfT=(ball.cfT||0)+1;
+    } else { ball.cfT=0; ball.cfx=ball.x; ball.cfy=ball.y; }
+    if(ball.cfT>150){                               // ~2.5s in a tiny box → break the pocket
+      // lift the ball clear of the trapping geometry (a held flipper + post pins it,
+      // so velocity alone gets re-pinned) then toss it back up into open play
+      ball.y-=55; ball.x=Math.max(120,Math.min(CW-120,ball.x));
+      ball.vx=(CW*0.5-ball.x)*0.05+(Math.random()-0.5)*2; ball.vy=-9;
+      ball.cfT=0; ball.cfx=ball.x; ball.cfy=ball.y;
+    }
   }
 
   // saucers / rollovers / spinners (zone checks)
