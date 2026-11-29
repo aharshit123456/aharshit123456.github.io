@@ -6,7 +6,11 @@
 - **GitHub:** https://github.com/aharshit123456
 - **LinkedIn:** https://www.linkedin.com/in/aharshit123456/
 - **Twitter:** https://twitter.com/aharshit123456
-- **Location:** India
+- **Location:** Bengaluru, India
+- **Resume (PDF, one page):** https://www.aharshit123456.space/resume.pdf
+- **Academic CV (PDF):** https://www.aharshit123456.space/cv.pdf
+- **Google Scholar:** https://scholar.google.com/citations?user=VSiAoGoAAAAJ
+- **ORCID:** https://orcid.org/0009-0000-2173-1740
 
 ## Core Expertise & Tech Stack
 - **Languages:** Python, Go, C/C++, Java, JavaScript, TypeScript, Dart, Bash, SQL.
@@ -17,7 +21,7 @@
 
 ## Work Experience & Major Accomplishments
 
-### Famcare — Founding Engineer & Tech Lead (April 2026 - Present)
+### Famcare — Lead Full-Stack Architect & Engineering Lead (Feb 2026 - Present)
 FamCare is an in-home care marketplace in India (babysitting, elder care) booked by the hour from an app.
 - Architected and delivered the platform from zero to production: one FastAPI + PostgreSQL backend (a modular monolith of about 100 domain packages and 1,400+ API routes) serving four clients (a Flutter customer app, a React + Capacitor caregiver app, a Next.js admin dashboard, and a public live-tracking page).
 - Built a voice agent (LiveKit, speech-to-text, LLM extractor) that drafts a child's care profile from a three-minute conversation; nothing is saved until a parent confirms it.
@@ -42,7 +46,7 @@ FamCare is an in-home care marketplace in India (babysitting, elder care) booked
   - [Google Play Store](https://play.google.com/store/apps/details?id=app.shoppin.ios)
   - [Apple App Store](https://apps.apple.com/in/app/shoppin-ai-discovery-try-on/id6738202299)
 
-### SMLab, NISER — Research Intern (May 2024 - Oct 2024)
+### SMLab, NISER — Research Intern (May 2024 - Nov 2024)
 - Worked on Swayansaasita, a sensor-data and perception project for autonomous two-wheelers.
 - Built the browser dashboard for the ROS 2 sensor rig (rosbridge, compressed camera streams, rosbag recording and playback, FastAPI backend, browser terminal).
 - Wrote Swift apps streaming iPhone LiDAR depth, motion and GPS over TCP, and an ARKit room scanner.

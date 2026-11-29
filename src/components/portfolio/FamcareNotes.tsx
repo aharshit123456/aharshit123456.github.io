@@ -167,7 +167,7 @@ const FamcareNotes: React.FC = () => {
 
       <section className="blog-post" style={{ marginTop: '60px' }}>
         <h1>Infrastructure Modernization: Bringing Production Under Terraform with Zero Downtime</h1>
-        <p className="author-line"><em>By Harshit Agarwal, Founding Engineer & Tech Lead</em></p>
+        <p className="author-line"><em>By Harshit Agarwal, Lead Full-Stack Architect & Engineering Lead</em></p>
         <p>
           FamCARE's production backend — FastAPI on ECS Fargate, Aurora PostgreSQL, behind an ALB — had grown organically
           with every resource hand-created through the AWS Console. No infrastructure-as-code, no staging environment,

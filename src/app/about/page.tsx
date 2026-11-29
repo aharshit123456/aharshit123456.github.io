@@ -83,6 +83,7 @@ export default function AboutPage() {
           font-family: sans-serif;
         }
         .bio-text p { margin-bottom: 15px; color: #ccc !important; }
+        .bio-text a { color: #a5d6ff !important; text-decoration: underline; }
         .blink { animation: blink 1s step-end infinite; }
         
         .back-btn {
@@ -135,6 +136,7 @@ export default function AboutPage() {
               <p>Hey there! I'm Harshit. I spend my time at the intersection of product engineering and research. Currently leading the technical ecosystem at <strong>Famcare</strong>; before that, I architected visual AI at <strong>shoppin'</strong>.</p>
               <p>Recently brought FamCare's entire production stack under Terraform — zero-downtime import of live ECS/RDS/ALB infrastructure, stood up an isolated staging environment, and shipped CI/CD — while uncovering and fixing pre-existing security gaps along the way.</p>
               <p>When I'm not coding, you can find me practicing kickboxing or deep-diving into the latest generative AI papers.</p>
+              <p>Read my <a href="/resume.pdf">one-page resume</a> or my full <a href="/cv.pdf">academic CV</a> (PDF).</p>
             </div>
             
             <p className="line blink"><span className="prompt">$</span> _</p>

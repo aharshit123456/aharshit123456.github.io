@@ -199,7 +199,7 @@ const TerminalView: React.FC<TerminalProps> = ({ onCommand, isMobile }) => {
 
     switch (cleanCmd) {
       case 'help':
-        newLines.push({ text: 'Available commands: help, ls, cat <file>, whoami, clear, date, echo <text>\n\nSpecialized Commands:\n- neofetch         : System information\n- boot-linux       : Boot a REAL, live Linux kernel in your browser! 🚀 (v86 Wasm)\n- matrix --start   : Enter the matrix\n- matrix --stop    : Exit the matrix\n- wget-resume      : Securely download resume.pdf\n- famcare --stats  : View project metrics\n- shoppin --vibe   : Vibe check\n- career --speedrun: Achievement breakdown\n- sudo hack_the_mainframes: Access root\n- brainrot         : GenZ mode\n- coffee           : Fuel check', type: 'output' });
+        newLines.push({ text: 'Available commands: help, ls, cat <file>, whoami, clear, date, echo <text>\n\nSpecialized Commands:\n- neofetch         : System information\n- boot-linux       : Boot a REAL, live Linux kernel in your browser! 🚀 (v86 Wasm)\n- matrix --start   : Enter the matrix\n- matrix --stop    : Exit the matrix\n- wget-resume      : Securely download resume.pdf\n- wget-cv          : Download the academic CV (cv.pdf)\n- famcare --stats  : View project metrics\n- shoppin --vibe   : Vibe check\n- career --speedrun: Achievement breakdown\n- sudo hack_the_mainframes: Access root\n- brainrot         : GenZ mode\n- coffee           : Fuel check', type: 'output' });
         break;
       case 'neofetch':
         newLines.push({
@@ -229,11 +229,19 @@ const TerminalView: React.FC<TerminalProps> = ({ onCommand, isMobile }) => {
         newLines.push({ text: 'Back to reality.', type: 'system' });
         break;
       case 'ls':
-        newLines.push({ text: 'about.txt  experience.log  projects/  skills.json  resume.pdf  secret_sauce.sh', type: 'output' });
+        newLines.push({ text: 'about.txt  experience.log  projects/  skills.json  resume.pdf  cv.pdf  secret_sauce.sh', type: 'output' });
         break;
       case 'whoami':
-        newLines.push({ text: 'Harshit Agarwal - Fullstack Developer & AI Researcher\nStatus: Hard-stuck in Vim but building the future.', type: 'output' });
+        newLines.push({ text: 'Harshit Agarwal - AI Researcher | Computational Neuroscience\nStatus: Hard-stuck in Vim but building the future.', type: 'output' });
         break;
+      case 'wget-cv': {
+        newLines.push({ text: "Saving to: 'Harshit_Agarwal_CV.pdf'\n'Harshit_Agarwal_CV.pdf' saved.", type: 'output' });
+        const cvLink = document.createElement('a');
+        cvLink.href = '/cv.pdf';
+        cvLink.download = 'Harshit_Agarwal_CV.pdf';
+        cvLink.click();
+        break;
+      }
       case 'date':
         newLines.push({ text: new Date().toString(), type: 'output' });
         break;

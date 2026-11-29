@@ -9,6 +9,8 @@ export default function LinksPage() {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aharshit123456/', icon: 'fab fa-linkedin', color: '#0077b5' },
     { name: 'Twitter', url: 'https://twitter.com/aharshit123456', icon: 'fab fa-twitter', color: '#1da1f2' },
     { name: 'Portfolio', url: '/', icon: 'fas fa-desktop', color: '#ff4757' },
+    { name: 'Resume (PDF)', url: '/resume.pdf', icon: 'fas fa-file-alt', color: '#1f5fa8' },
+    { name: 'Academic CV (PDF)', url: '/cv.pdf', icon: 'fas fa-graduation-cap', color: '#8e6c3a' },
     { name: 'Email', url: 'mailto:aharshit123456@gmail.com', icon: 'fas fa-envelope', color: '#ea4335' }
   ];
 

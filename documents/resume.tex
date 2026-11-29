@@ -1,0 +1,143 @@
+% Harshit Agarwal: one-page resume.
+% Build: documents/build.sh (XeLaTeX, macOS system fonts + fontawesome5).
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=0.42in,bottom=0.38in,left=0.55in,right=0.55in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- type ----------
+\setmainfont{Avenir Next}[
+  UprightFont = * Regular,
+  BoldFont = * Demi Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Demi Bold Italic]
+\newfontfamily\headingfont{Avenir Next}[UprightFont = * Demi Bold]
+
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{accent}{HTML}{1F5FA8}
+\definecolor{muted}{HTML}{5B6573}
+\definecolor{rule}{HTML}{C9D2DD}
+\color{ink}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink, pdfauthor={Harshit Agarwal},
+  pdftitle={Harshit Agarwal - Resume}, pdfsubject={AI Researcher | Computational Neuroscience},
+  pdfkeywords={Harshit Agarwal, aharshit123456, AI Researcher, Computational Neuroscience, Fullstack Engineer}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\linespread{1.04}
+
+% ---------- sections ----------
+\titleformat{\section}{\headingfont\color{accent}\fontsize{10.5}{12}\selectfont\addfontfeature{LetterSpace=8}}{}{0pt}{\MakeUppercase}[{\color{rule}\vspace{1.5pt}\hrule height 0.6pt}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+% ---------- entries ----------
+% \role{Organisation}{Title}{Location}{Dates}
+\newcommand{\role}[4]{%
+  \vspace{3.2pt}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1}\,\,{\color{muted}|}\,\,{\color{accent}#2} & {\small\color{muted}#3\,\,·\,\,#4}
+  \end{tabularx}\par\vspace{0.6pt}}
+
+\setlist[itemize]{before=\raggedright, leftmargin=11pt, label={\color{accent}\scriptsize\raisebox{0.6pt}{\textbullet}}, nosep, itemsep=1.2pt, topsep=1pt}
+\newcommand{\entrysep}{\vspace{1pt}}
+\newcommand{\pub}[2]{\item #1 {\color{muted}\,·\,#2}}
+
+\begin{document}
+\small
+
+% ---------- header ----------
+\begin{center}
+  {\headingfont\fontsize{24}{26}\selectfont Harshit Agarwal}\\[3pt]
+  {\color{accent}\fontsize{10.5}{12}\selectfont AI Researcher\,\,|\,\,Computational Neuroscience\,\,·\,\,Founding Engineer}\\[5pt]
+  {\footnotesize\color{muted}
+  {\color{accent}\faEnvelope}\,\href{mailto:aharshit123456@gmail.com}{aharshit123456@gmail.com}\quad
+  {\color{accent}\faGlobe}\,\href{https://www.aharshit123456.space}{aharshit123456.space}\quad
+  {\color{accent}\faLinkedin}\,\href{https://www.linkedin.com/in/aharshit123456/}{aharshit123456}\quad
+  {\color{accent}\faGithub}\,\href{https://github.com/aharshit123456}{aharshit123456}\quad
+  {\color{accent}\faGraduationCap}\,\href{https://scholar.google.com/citations?user=VSiAoGoAAAAJ&hl=en}{Scholar}\quad
+  {\color{accent}\faMapMarker*}\,Bengaluru, India}
+\end{center}
+\vspace{-3pt}
+
+% ---------- experience ----------
+\section{Experience}
+
+\role{FamCARE}{Lead Full-Stack Architect \& Engineering Lead}{Bengaluru}{Feb 2026 -- Present}
+\begin{itemize}
+  \item Lead engineering end to end for an in-home care marketplace: architecture, technical planning and merge gatekeeping across 8 repositories; authored \textbf{1,470+ pull requests}. Drove field-ops planning that lifted daily caregiver utilisation from \textbf{30\% to 75--80\%}.
+  \item Architected the platform from zero to production: a FastAPI + PostgreSQL modular monolith (\textbf{85+ domain packages, 1,400+ API routes}) serving a Flutter customer app, a React + Capacitor caregiver app, a Next.js admin and a live-tracking page.
+  \item Load-tested at \textbf{2,700+ req/s} with 100\% success and sub-50\,ms median latency across booking, Razorpay payments and a \textbf{CP-SAT} caregiver/driver roster optimiser.
+  \item Built an LLM voice agent (LiveKit, speech-to-text, LLM extractor) that drafts a child's care profile from a three-minute call, saved only after a parent confirms; wrote the shared eligibility module and its \textbf{270 YAML scenarios} run against real Postgres.
+  \item Brought hand-built AWS production under \textbf{Terraform} with zero drift (ECS Fargate, Multi-AZ Aurora, isolated staging); own on-call with CloudWatch/Sentry; Shorebird OTA patches and automated background checks cut caregiver onboarding from days to minutes.
+\end{itemize}
+
+\role{fulcrum.}{CTO \& Co-Founder}{Gurugram + Remote}{Jul 2026 -- Present}
+\begin{itemize}
+  \item Co-founded \href{https://thefulcrum.club}{fulcrum.}\ (a strategy studio for founders) and architected its \textbf{seesaw}, an agentic market-simulation platform: concurrent research agents (market size, competitors, PMF signal, unit economics) on Groq with Tavily grounding, synthesised into one go/no-go verdict.
+\end{itemize}
+
+\role{endorphind}{Founding SDE (AI \& Systems)}{Bengaluru}{Jan 2026 -- Present}
+\begin{itemize}
+  \item Built generative video and lip-sync pipelines (Wan 2.2/2.6, LatentSync, InfiniteTalk) with ElevenLabs/F5 voice cloning, plus custom ComfyUI nodes for high-throughput avatar production; architected \textbf{LangLearn}, an LLM-driven learning platform, and lead 2--3 SDEs.
+\end{itemize}
+
+\role{shoppin'}{Founding ML Engineer (AI/Infra)}{Gurugram}{Dec 2024 -- Nov 2025}
+\begin{itemize}
+  \item Productionised multimodal fashion search over \textbf{30--40M items}: CLIP/VLLM embeddings, YOLO/RT-DETR/Mask R-CNN detection and diffusion virtual try-on, served on AWS SageMaker.
+  \item Architected AWS EKS with Terraform and GitOps, migrated the cluster from India to the US, and built scrapers that normalise catalogues from \textbf{200+ partner stores}.
+\end{itemize}
+
+\role{Alohomora Labs}{Research Lead}{Remote}{Jan 2025 -- Present}
+\begin{itemize}
+  \item Lead \textbf{gaitSetPy}, an open-source gait-analysis library (50+ preprocessing functions, 40\% faster processing, 97\% accuracy on Daphnet Freezing-of-Gait); with Dr.\ Jayeeta Chakraborty, model wearable sensor streams with GCN/LSTM to forecast Parkinson's freezing-of-gait.
+\end{itemize}
+
+\role{SMLab, NISER}{Research Intern}{Jatni, Odisha}{May 2024 -- Nov 2024}
+\begin{itemize}
+  \item Built the ROS 2 web console for an autonomous two-wheeler (25+ sensors, 0.2\,ms latency) and iPhone LiDAR/IMU/GPS streaming at 180\,Hz over TCP; presented ORB-SLAM3 at SMLab.
+\end{itemize}
+
+% ---------- publications ----------
+\section{Selected Publications}
+\begin{itemize}
+  \pub{\textbf{A Hybrid Dual-Head Transformer-Based LSTM Framework for Physiotherapy Exercise Recognition Using Kinect Sensors}}{FACEIT 2026, Springer \href{https://doi.org/10.1007/978-3-032-29501-9_42}{\color{accent}[DOI]}}
+  \pub{\textbf{Rewiring Transformers for Exploit Likelihood Prediction of Cyber Vulnerabilities}}{AIP Conf.\ Proc.\ 3410 (2026) \href{https://doi.org/10.1063/5.0329199}{\color{accent}[DOI]}}
+  \pub{\textbf{gaitSetPy: Open-Source Python Library for Human Gait Analysis and Recognition}}{FICTA 2026}
+  \pub{\textbf{AI-Based Intrusion Detection for Wireless Sensor Networks (IDFSWSN-DRL)}}{ICCCN, accepted}
+  \pub{\textbf{Foundation Brain: Task-Agnostic Contrastive Pretraining for EEG and fNIRS}}{IEEE INDICON 2026, submitted}
+\end{itemize}
+
+% ---------- education ----------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  {\bfseries Kalinga Institute of Industrial Technology (KIIT)}\,\,{\color{muted}|}\,\,{\color{accent}B.Tech, Computer Science \& Engineering} & {\small\color{muted}CGPA 9.30/10\,\,·\,\,May 2027}
+\end{tabularx}
+
+% ---------- skills ----------
+\section{Skills}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{10pt}}X@{}}
+  Languages & Python, Go, TypeScript/JavaScript, C/C++, Java, Dart, Kotlin, SQL \\
+  AI / ML & PyTorch, TensorFlow, Transformers, CLIP/VLLMs, YOLO/RT-DETR, diffusion, LLM agents, LiveKit, ComfyUI \\
+  Backend \& Apps & FastAPI, PostgreSQL/PostGIS, Redis, WebSockets, Flutter, React, Next.js, ROS 2 \\
+  Infrastructure & AWS (ECS, EKS, SageMaker, Aurora), Terraform, Docker, Kubernetes, GitHub Actions, Sentry \\
+\end{tabularx}
+
+% ---------- more ----------
+\section{Awards \& Leadership}
+\begin{itemize}
+  \item \textbf{KIIT Merit Scholarship} (rank under 1,000)\,\,·\,\,\textbf{Immerse Oxford--Cambridge Research Scholarship}
+  \item Microsoft Learn Student Ambassador (led ForgeTube, an AI video generation system)\,\,·\,\,KIIT E-Cell R\&D: ran hackathons with a \$150K prize pool for 120+ teams
+\end{itemize}
+
+\end{document}

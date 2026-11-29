@@ -152,7 +152,7 @@ export default function RootLayout({
                   "hasOccupation": [
                     {
                       "@type": "Occupation",
-                      "name": "Fullstack Architect & Lead",
+                      "name": "Lead Full-Stack Architect & Engineering Lead",
                       "skills": "FastAPI, Flutter, WebSockets, Fastlane, SpringVerify, Razorpay, FCM, Redis",
                       "description": "Architecting modular monolithic backends and caregiver platforms at Famcare."
                     },

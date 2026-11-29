@@ -44,12 +44,13 @@ const publicationGroups: PublicationGroup[] = [
         ],
       },
       {
-        authors: 'Kumar, Agarwal, H., et al.',
-        title: 'Rewiring Transformers for Exploit Likelihood of Vulnerabilities.',
-        venue: 'AIP Conference Proceedings, ICANTCI 2025.',
-        date: '2025',
+        authors: 'Kumar, P., Agarwal, H., Sharma, V., Husain, I., Hewage, P., Iwendi, C.',
+        title: 'Rewiring Transformers for Exploit Likelihood Prediction of Cyber Vulnerabilities.',
+        venue: 'AIP Conference Proceedings 3410, 070002.',
+        date: '2026',
         abstract: 'Investigates custom attention mechanics inside transformers (DistilBERT, GPT-2) to predict the likelihood of exploit releases based on National Vulnerability Database (NVD) text reports.',
         links: [
+          { label: 'DOI', url: 'https://doi.org/10.1063/5.0329199' },
           { label: 'AIP Publishing', url: 'https://pubs.aip.org/aip/acp/article-abstract/3410/1/070002/3391998/Rewiring-transformers-for-exploit-likelihood' },
           { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/Rewiring-transformers-for-exploit-likelihood-of-Kumar-Agarwal/e1b24fbc4451a11963afa12b247ec3f0c22a2f21' },
           { label: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q140373223' },

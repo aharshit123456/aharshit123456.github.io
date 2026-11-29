@@ -1,0 +1,189 @@
+% Harshit Agarwal: academic curriculum vitae.
+% Build: documents/build.sh (XeLaTeX, macOS system font Charter).
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=0.7in,bottom=0.8in,left=0.8in,right=0.8in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Charter}[
+  UprightFont = * Roman,
+  BoldFont = * Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Bold Italic]
+
+\hypersetup{pdfauthor={Harshit Agarwal}, pdftitle={Harshit Agarwal - Curriculum Vitae},
+  pdfsubject={AI Researcher | Computational Neuroscience},
+  pdfkeywords={Harshit Agarwal, aharshit123456, curriculum vitae, computational neuroscience, EEG, fNIRS, gait analysis}}
+
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\linespread{1.12}
+
+% ---------- footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Harshit Agarwal\,\,\textendash\,\,Curriculum Vitae}
+\fancyfoot[R]{\footnotesize \thepage}
+
+% ---------- sections ----------
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{1pt}\hrule height 0.5pt]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titleformat{\subsection}{\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+% ---------- entries ----------
+\newlength{\datecol}\setlength{\datecol}{1.42in}
+% \cventry{dates}{organisation}{role}{place}{body}
+\newcommand{\cventry}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{\dimexpr\datecol-10pt}@{\hspace{10pt}}>{\raggedright\arraybackslash}X@{}}
+    \small #1 & \textbf{#2}\if\relax\detokenize{#4}\relax\else, #4\fi\\
+              & \textit{#3}\\
+  \end{tabularx}%
+  \if\relax\detokenize{#5}\relax\else\par\vspace{1pt}\hspace*{\datecol}\begin{minipage}[t]{\dimexpr\linewidth-\datecol}\raggedright #5\end{minipage}\fi
+  \end{minipage}\par\vspace{7pt}}
+% \cvline{label}{text}
+\newcommand{\cvline}[2]{%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{\dimexpr\datecol-10pt}@{\hspace{10pt}}>{\raggedright\arraybackslash}X@{}}\small #1 & #2\\\end{tabularx}\par\vspace{2pt}}
+
+\setlist[itemize]{leftmargin=12pt, label=\textendash, nosep, itemsep=2pt, topsep=1pt}
+\setlist[enumerate]{leftmargin=26pt, label={[\arabic*]}, itemsep=5pt, topsep=2pt}
+\newcommand{\me}{\textbf{H.~Agarwal}}
+
+\begin{document}
+
+% ---------- header ----------
+\begin{center}
+  {\fontsize{20}{24}\selectfont\scshape Harshit Agarwal}\\[5pt]
+  {\small B.Tech candidate in Computer Science and Engineering, Kalinga Institute of Industrial Technology}\\[3pt]
+  {\small
+  \href{mailto:aharshit123456@gmail.com}{aharshit123456@gmail.com}\,\,\textbullet\,\,
+  \href{https://www.aharshit123456.space}{aharshit123456.space}\,\,\textbullet\,\,
+  \href{https://github.com/aharshit123456}{github.com/aharshit123456}\\[2pt]
+  \href{https://scholar.google.com/citations?user=VSiAoGoAAAAJ&hl=en}{Google Scholar}\,\,\textbullet\,\,
+  \href{https://orcid.org/0009-0000-2173-1740}{ORCID 0009-0000-2173-1740}}
+\end{center}
+
+% ---------- interests ----------
+\section{Research Interests}
+Computational neuroscience and biosignal modelling (EEG, fNIRS, wearable gait sensors); task-agnostic foundation models for neural data; deep learning for neurodegenerative disease and rehabilitation; quantum computation and information; machine learning for security.
+
+% ---------- education ----------
+\section{Education}
+\cventry{Expected May 2027}{Kalinga Institute of Industrial Technology (KIIT)}{B.Tech in Computer Science and Engineering. CGPA 9.30/10.0}{Bhubaneswar, India}{%
+  Relevant coursework: Quantum Computing (PH30002, Spring 2025--26).}
+
+% ---------- publications ----------
+\section{Publications}
+\subsection{Conference proceedings}
+\begin{enumerate}[series=pubs]
+  \item S.~Chakraborty, D.~Johri, \me, J.~Chakraborty, and A.~Behura. ``A Hybrid Dual-Head Transformer-Based LSTM Framework for Physiotherapy Exercise Recognition Using Kinect Sensors.'' In \textit{Frontiers in Advanced Computing and Emerging Intelligent Technologies (FACEIT 2026)}, Learning and Analytics in Intelligent Systems, vol.~63, pp.~445--455. Springer, Cham, 2026. \href{https://doi.org/10.1007/978-3-032-29501-9_42}{doi:10.1007/978-3-032-29501-9\_42}
+  \item P.~Kumar, \me, V.~Sharma, I.~Husain, P.~Hewage, and C.~Iwendi. ``Rewiring transformers for exploit likelihood prediction of cyber vulnerabilities.'' \textit{AIP Conference Proceedings} 3410, 070002 (2026). \href{https://doi.org/10.1063/5.0329199}{doi:10.1063/5.0329199}
+\end{enumerate}
+
+\subsection{Accepted}
+\begin{enumerate}[resume*=pubs]
+  \item ``Open-Source Python Library for Human Gait Analysis and Recognition (gaitSetPy).'' \textit{International Conference on Frontiers of Intelligent Computing: Theory and Applications (FICTA 2026)}.
+  \item P.~Kumar, \me, S.~Singh, and T.~P.~Singh. ``AI-Based Intrusion Detection System (IDFSWSN-DRL) for Wireless Sensor Networks.'' Accepted at \textit{ICCCN}.
+\end{enumerate}
+
+\subsection{Under review and in preparation}
+\begin{enumerate}[resume*=pubs]
+  \item ``Foundation Brain: Task-Agnostic Contrastive Pretraining for EEG and fNIRS.'' Submitted to \textit{IEEE INDICON 2026}.
+  \item J.~Chakraborty and \me. ``Detecting Freezing of Gait (FOG) and Imbalances in Parkinson's Disease Patients.'' Manuscript under revision.
+  \item \me. ``Identifying Multi-Target Peptide Therapeutics for Alzheimer's Disease.'' In preparation.
+\end{enumerate}
+
+% ---------- research experience ----------
+\section{Research Experience}
+\cventry{Jan 2025 -- Present}{Alohomora Labs}{Research Lead}{Remote}{%
+\begin{itemize}
+  \item Lead \textbf{gaitSetPy}, an open-source Python library for human gait analysis (10k+ samples): 50+ signal-preprocessing functions, 40\% faster processing, and 97\% accuracy on the Daphnet Freezing-of-Gait dataset with RF/CNN/LSTM ensembles.
+  \item With Dr.\ Jayeeta Chakraborty, model wearable sensor streams with spatial-temporal graph networks (GCN/LSTM) to classify and forecast freezing-of-gait events in Parkinson's disease.
+\end{itemize}}
+
+\cventry{2025 -- Present}{Independent research with Dr.\ Jayeeta Chakraborty}{Foundation Brain: contrastive pretraining for EEG and fNIRS}{}{%
+\begin{itemize}
+  \item Designed a CLIP-style contrastive backbone that learns task-agnostic EEG+fNIRS representations. The frozen backbone reaches 0.630 accuracy on word generation (supervised baseline 0.673) and transfers zero-shot to an unseen working-memory task (0.381 against 0.333 chance).
+  \item Built a sole-authored \textit{in silico} pipeline for multi-target A$\beta$42/TfR1 peptide design with stereochemical stabilisation and blood--brain-barrier shuttle fusion (AutoDock Vina, Boltz-2, AlphaFold~3).
+\end{itemize}}
+
+\cventry{May 2024 -- Nov 2024}{SMLab, National Institute of Science Education and Research (NISER)}{Research Intern, robotics and sensor fusion. Supervisor: Dr.\ Subhankar Mishra}{Jatni, India}{%
+\begin{itemize}
+  \item Built the ROS~2 web console for an autonomous two-wheeler, handling 25+ sensors at 0.2\,ms latency, and an iPhone LiDAR/IMU/GPS sensor rig streaming at 180\,Hz over TCP with ARKit 3D capture.
+  \item Implemented SLAM experiments combining Kalman filters, NeRFs and Gaussian-splat mapping for localisation.
+\end{itemize}}
+
+\cventry{Jun 2024}{Quantum Computing and Information Systems (QuCIS) Lab, IISER Bhopal}{Research workshop participant. Supervisor: Dr.\ Ankur Raina}{Bhopal, India}{%
+\begin{itemize}
+  \item Worked on the generalised Deutsch unitary problem, deriving and cross-verifying transformed oracle eigenstates through explicit tensor-product computation, including resolving a global-phase equivalence between independently derived state vectors.
+\end{itemize}}
+
+\cventry{2023 -- 2024}{EEG Sensing Lab, KIIT}{Research Assistant. Supervisor: Dr.\ S.~K.~Sabut}{Bhubaneswar, India}{%
+\begin{itemize}
+  \item Extracted working-memory features from Emotiv EEG recordings and contributed to preprocessing pipelines for cognitive-load classification.
+\end{itemize}}
+
+% ---------- talks ----------
+\section{Talks and Workshops}
+\cvline{31 May 2024}{\textit{From ORB Features to ORB-SLAM3}, talk at SMLab, NISER.}
+\cvline{17--22 Jul 2024}{NPTEL workshop \textit{Hands-on Programming on Quantum Computers}, QuCIS group, IISER Bhopal: PennyLane, Cirq, StrawberryFields and JAX/Optax variational circuits; Bell states, teleportation, Bernstein--Vazirani, Deutsch--Jozsa and Grover's search; neutral-atom circuits on Amazon Braket (Aquila).}
+
+% ---------- industry ----------
+\section{Industry Experience}
+\cventry{Feb 2026 -- Present}{FamCARE}{Lead Full-Stack Architect and Engineering Lead}{Bengaluru}{%
+\begin{itemize}
+  \item Lead engineering for an in-home care marketplace across 8 repositories and authored 1,470+ pull requests; architected a FastAPI + PostgreSQL modular monolith (85+ domain packages, 1,400+ API routes) serving four client apps.
+  \item Built a CP-SAT caregiver/driver roster optimiser and an LLM voice agent that drafts care profiles for parental confirmation; manage production AWS fully in Terraform; mentored seven engineering interns.
+\end{itemize}}
+
+\cventry{Jul 2026 -- Present}{fulcrum.}{CTO and Co-Founder}{Gurugram and Remote}{%
+\begin{itemize}
+  \item Architected \textbf{seesaw}, an agentic market-simulation platform whose concurrent research agents (market sizing, competitors, PMF signal, unit economics, feasibility) are synthesised into a single go/no-go verdict.
+\end{itemize}}
+
+\cventry{Jan 2026 -- Present}{endorphind}{Founding Software Engineer, AI and Systems}{Bengaluru}{%
+\begin{itemize}
+  \item Generative video and lip-sync pipelines (Wan 2.2/2.6, LatentSync, InfiniteTalk), voice cloning and custom ComfyUI nodes; architected LangLearn, an LLM-driven learning platform.
+\end{itemize}}
+
+\cventry{Dec 2024 -- Nov 2025}{shoppin' (USAR Commerce Technologies)}{Founding Machine Learning Engineer, AI and Infrastructure}{Gurugram}{%
+\begin{itemize}
+  \item Multimodal fashion search over 30--40 million items (CLIP/VLLM embeddings, YOLO/RT-DETR/Mask R-CNN, diffusion virtual try-on) on AWS SageMaker; AWS EKS with Terraform and GitOps.
+\end{itemize}}
+
+\cventry{Jan 2024 -- Present}{CosQ.in}{Full-Stack and AI Product Lead}{Remote}{%
+\begin{itemize}
+  \item WHAM! OTT (hybrid HLS video engine), MemoChan (GPU Whisper transcription with speaker diarisation), PreviouslyOn (LLM-driven content discovery) and Kurukuru (a ride-sharing game on one Go binary with PostGIS).
+\end{itemize}}
+
+% ---------- awards ----------
+\section{Honours and Awards}
+\cvline{}{Immerse Oxford--Cambridge Research Scholarship, for a research essay on child development.}
+\cvline{}{KIIT Merit Scholarship (rank under 1,000).}
+
+% ---------- service ----------
+\section{Leadership and Service}
+\cvline{2025}{Microsoft Learn Student Ambassador, AI/ML volunteer: led ForgeTube, an AI video generation system.}
+\cvline{2024}{KIIT E-Cell, R\&D: organised hackathons with a \$150K prize pool for 120+ teams.}
+
+% ---------- skills ----------
+\section{Technical Skills}
+\cvline{Research}{PyTorch, TensorFlow, Transformers, graph neural networks (GCN), contrastive learning, signal processing for EEG/fNIRS/IMU, AutoDock Vina, AlphaFold~3}
+\cvline{Quantum}{PennyLane, Qiskit, Cirq; unitary and oracle design, Deutsch--Jozsa formalism}
+\cvline{Mathematics}{Linear algebra (eigendecomposition, tensor products), graph signal processing, probabilistic modelling, numerical optimisation}
+\cvline{Engineering}{Python, Go, C/C++, TypeScript, MATLAB, ROS~2, FastAPI, PostgreSQL, AWS, Terraform, Docker, Kubernetes}
+
+\section{References}
+Available on request.
+
+\end{document}

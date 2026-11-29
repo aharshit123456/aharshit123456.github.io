@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'About',
   description:
-    'About Harshit Agarwal (aharshit123456): CSE student at KIIT, Founding Engineer & Tech Lead at FamCare, and Research Lead at Alohomora Labs, working across fullstack engineering, AI systems and research.',
+    'About Harshit Agarwal (aharshit123456): CSE student at KIIT, Lead Full-Stack Architect & Engineering Lead at FamCare, and Research Lead at Alohomora Labs, working across fullstack engineering, AI systems and research.',
   path: '/about',
 });
 

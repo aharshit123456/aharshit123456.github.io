@@ -1,7 +1,7 @@
-# Famcare - Founding Engineer & Tech Lead
+# Famcare - Lead Full-Stack Architect & Engineering Lead
 
-**Duration:** April 2026 - Present  
-**Role:** Founding Engineer & Tech Lead  
+**Duration:** Feb 2026 - Present  
+**Role:** Lead Full-Stack Architect & Engineering Lead  
 **Website:** [famcare.co.in](https://famcare.co.in)
 
 ## Overview

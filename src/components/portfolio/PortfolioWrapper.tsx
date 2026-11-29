@@ -862,12 +862,12 @@ export default function Portfolio() {
                     data: { url: '/experience/famcare' }
                   });
                 }}>
-                  <div className="time">April 2026 - Present</div>
+                  <div className="time">Feb 2026 - Present</div>
                   <div className="details">
                     <h4>
                       <a href="https://famcare.co.in" style={{ color: '#ff4d4d' }} id="exp-famcare-link">Famcare</a>
                       <ClapButton projectId="famcare" />
-                      <span className="role">//Founding Engineer & Tech Lead</span>
+                      <span className="role">//Lead Full-Stack Architect & Engineering Lead</span>
                       <button className={`screenshot-toggle ${famcareScreenshotsVisible ? 'active' : ''}`} id="btn-famcare-screenshots" onClick={() => setFamcareScreenshotsVisible(!famcareScreenshotsVisible)} aria-expanded={famcareScreenshotsVisible}>
                         <i className={famcareScreenshotsVisible ? "fas fa-times" : "fas fa-images"}></i> {famcareScreenshotsVisible ? 'Hide' : 'Screenshots'}
                       </button>
@@ -1436,6 +1436,13 @@ export default function Portfolio() {
                   <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
                     <a href="#" onClick={(e) => { e.preventDefault(); openResumeTab(); }} className="blog-link">Resume.pdf (View)</a>
                     <a href="resume.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
+                  </div>
+                </div>
+                <div className="blog-item">
+                  <span className="date">--</span>
+                  <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); openCvTab(); }} className="blog-link">CV.pdf (View)</a>
+                    <a href="cv.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
                   </div>
                 </div>
               </div>
@@ -2683,6 +2690,10 @@ export default function Portfolio() {
   // Helper Functions (Moved inside for state access)
   function openResumeTab() {
     openTab('resume', 'Resume.pdf', <iframe src="resume.pdf#toolbar=0" style={{ width: '100%', height: '100%', border: 'none' }}></iframe>, true);
+  }
+
+  function openCvTab() {
+    openTab('cv', 'CV.pdf', <iframe src="cv.pdf#toolbar=0" style={{ width: '100%', height: '100%', border: 'none' }}></iframe>, true);
   }
 
   function openImageTab(title: string, imagePath: string) {

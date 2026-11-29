@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Links',
   description:
-    "Harshit Agarwal's (aharshit123456) profiles and contact in one place: GitHub, LinkedIn, X and email.",
+    "Harshit Agarwal's (aharshit123456) profiles and contact in one place: GitHub, LinkedIn, X, email, resume and academic CV.",
   path: '/links',
 });
 
