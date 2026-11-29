@@ -1474,7 +1474,7 @@ export default function Portfolio() {
           key={tab.id}
           className={`tab-content ${activeTabId === tab.id ? 'active' : ''}`}
           id={`content-${tab.id}`}
-          style={tab.id === 'resume' ? { padding: '0', height: '100%', overflow: 'hidden' } : {}}
+          style={tab.isIframe ? { padding: '0', height: '100%', overflow: 'hidden' } : {}}
         >
           {typeof tab.content === 'string' ? (
             <div dangerouslySetInnerHTML={{ __html: tab.content }} />
