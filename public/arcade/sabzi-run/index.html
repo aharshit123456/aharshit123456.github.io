@@ -236,6 +236,14 @@ function update(){
     F.drops.forEach(d=>{if(!d.down)rectHit(d,()=>dropHit(d));});
     collideFlip(mp.L);collideFlip(mp.R);
   }
+  // containment net: a ball that tunnels through a wall seam (seen escaping the top-left
+  // corner at speed, drifting out to x=-344) is returned to in-play space heading inward
+  if(ball.x<24||ball.x>442||ball.y<40){
+    ball.x=Math.max(60,Math.min(400,ball.x));
+    ball.y=Math.max(170,Math.min(F.drainY-60,ball.y));
+    ball.vx=(230-ball.x)*0.05;            // nudge toward centre
+    ball.vy=Math.max(2.5,Math.abs(ball.vy)); // send it back down into play
+  }
   ball.spin+=ball.vx*0.03;
   F.saucers.forEach(s=>{if(Math.hypot(ball.x-s.x,ball.y-s.y)<s.r+BR)saucerHit(s);});
   F.spinners.forEach(sp=>{if(sp.cool<=0&&Math.abs(ball.x-sp.x)<16&&Math.abs(ball.y-sp.y)<sp.len+BR&&(Math.abs(ball.vx)+Math.abs(ball.vy))>3){sp.vel=Math.min(0.9,Math.abs(ball.vy)*0.05+0.3);sp.cool=8;addScore(50);blip(700,0.03,'square',0.03);}});
