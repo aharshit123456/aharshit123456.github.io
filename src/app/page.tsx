@@ -82,7 +82,6 @@ export default function Home() {
           <li><Link href="/links">Links Page</Link></li>
           <li><a href="/resume.pdf">Resume (PDF, one page, industry)</a></li>
           <li><a href="/resume-academic.pdf">Academic resume (PDF, one page)</a></li>
-          <li><a href="/resume-visual.pdf">Visual resume (PDF, one page)</a></li>
           <li><a href="/cv.pdf">Academic CV (PDF)</a></li>
           <li><Link href="/blog">All Blogs</Link></li>
           <li><Link href="/rides">Rides (Motorcycle Journal)</Link></li>

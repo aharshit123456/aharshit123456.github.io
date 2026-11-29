@@ -3,7 +3,7 @@
 #   resume-industry.tex -> public/resume.pdf           (default, for recruiters)
 #   resume-academic.tex -> public/resume-academic.pdf
 #   cv.tex              -> public/cv.pdf               (full academic CV)
-#   visual/resume-visual.html -> public/resume-visual.pdf (graphic one-pager)
+#   visual/resume-visual.html -> documents/build/resume-visual.pdf (draft; not copied to public/)
 # Needs: TeX Live with fontspec + fontawesome5 (tlmgr --usermode install fontawesome5)
 # and the macOS system fonts Avenir Next (resumes) and Charter (CV).
 set -e
@@ -29,5 +29,4 @@ if "$CHROME" --headless=new --disable-gpu --virtual-time-budget=15000 --allow-fi
 fi
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=15000 --allow-file-access-from-files \
   --print-to-pdf="$PWD/$OUT/resume-visual.pdf" "$VIS" 2>/dev/null
-cp "$OUT/resume-visual.pdf" ../public/resume-visual.pdf
-echo "built public/resume-visual.pdf ($(pdfinfo "$OUT/resume-visual.pdf" | awk '/^Pages/{print $2}') page(s))"
+echo "built documents/build/resume-visual.pdf (draft, not published) ($(pdfinfo "$OUT/resume-visual.pdf" | awk '/^Pages/{print $2}') page(s))"
