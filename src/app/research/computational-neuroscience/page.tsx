@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Computational Neuroscience Research',
   description: 'Deep Learning models applied to Parkinson\'s gait analysis, Alzheimer\'s progression, and EEG signal decoding.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/research/computational-neuroscience',
-  },
-};
+  path: '/research/computational-neuroscience',
+});
 
 export default function ComputationalNeurosciencePage() {
   return (

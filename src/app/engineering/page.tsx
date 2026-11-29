@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Software Engineering',
   description: 'Software engineering practices, clean code architectures, and developer velocity optimizations by Harshit Agarwal.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/engineering',
-  },
-};
+  path: '/engineering',
+});
 
 export default function EngineeringClusterPage() {
   return (

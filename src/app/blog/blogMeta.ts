@@ -8,6 +8,8 @@ const BLOGS_DIR = path.join(process.cwd(), 'public/blogs');
 type BlogIndexEntry = {
   slug: string;
   title?: string;
+  /** Shorter title for <title> when the post's H1 is too long for search results. */
+  seoTitle?: string;
   date?: string;
   updated?: string;
   description?: string;
@@ -17,6 +19,8 @@ type BlogIndexEntry = {
 export type BlogMeta = {
   slug: string;
   title: string;
+  /** Title for the <title> tag: the index's seoTitle, else the post title. */
+  seoTitle: string;
   description: string;
   datePublished?: string;
   dateModified?: string;
@@ -72,6 +76,7 @@ export function getBlogMeta(slug: string, content: string, maxDescription = 160)
   return {
     slug,
     title,
+    seoTitle: entry?.seoTitle || title,
     description,
     datePublished: entry?.date,
     dateModified: entry?.updated || entry?.date,

@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import './blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Figtree, IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Sans, Instrument_Serif, Outfit } from 'next/font/google';
 import SeriesJourney from './SeriesJourney';
 import { liveJourneys } from './postNav';
@@ -32,14 +33,12 @@ function seriesReadMinutes(blogsDirectory: string): Record<string, number> {
   return minutes;
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog',
   description: 'Read the latest blog posts and research articles by Harshit Agarwal.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/blog',
-    types: { 'application/rss+xml': [{ url: 'https://www.aharshit123456.space/feed.xml', title: 'Harshit Agarwal Tech Blog' }] },
-  },
-};
+  path: '/blog',
+  alternates: { types: { 'application/rss+xml': [{ url: 'https://www.aharshit123456.space/feed.xml', title: 'Harshit Agarwal Tech Blog' }] } },
+});
 
 export default async function BlogIndexPage() {
   const blogsDirectory = path.join(process.cwd(), 'public/blogs');

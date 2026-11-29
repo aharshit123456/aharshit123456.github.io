@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Open Source',
   description: 'Open source packages, libraries, and generative video tools authored by Harshit Agarwal.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/open-source',
-  },
-};
+  path: '/open-source',
+});
 
 export default function OpenSourcePage() {
   return (

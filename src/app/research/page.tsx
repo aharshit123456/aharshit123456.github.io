@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Research',
   description: 'AI Research interests and publications of Harshit Agarwal, specializing in Computational Neuroscience, Protein Engineering, Drug Discovery, Cybersecurity, and Foundation Models.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/research',
-  },
-};
+  path: '/research',
+});
 
 export default function ResearchIndexPage() {
   const researchAreas = [

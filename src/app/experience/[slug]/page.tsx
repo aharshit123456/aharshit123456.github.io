@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import '../../blog/blog.css';
 import { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/seo';
 import InteractiveArticle from '@/components/portfolio/InteractiveArticle';
 
 // This function tells Next.js which paths to pre-render at build time
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: description,
       type: 'article',
       url: `https://www.aharshit123456.space/experience/${slug}`,
-      siteName: 'Harshit Agarwal Portfolio',
+      siteName: SITE_NAME,
     },
     twitter: {
       card: 'summary_large_image',

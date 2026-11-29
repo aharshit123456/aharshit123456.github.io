@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import './../blog.css';
 import { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/seo';
 import InteractiveArticle from '@/components/portfolio/InteractiveArticle';
 import { getBlogMeta, SITE_URL } from '../blogMeta';
 import { getPostNeighbors, getPostRail, type PostNeighbors, type PostRail } from '../postNav';
@@ -54,8 +55,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const meta = getBlogMeta(slug, content);
   const ogImage = `${meta.url}/opengraph-image`;
 
+  // The root template appends " | Harshit Agarwal" (17 chars). Google cuts titles
+  // around 60 characters, so drop the suffix when it would push the title past that.
+  const TITLE_SUFFIX = ' | Harshit Agarwal';
+  const title = meta.seoTitle.length + TITLE_SUFFIX.length <= 60 ? meta.seoTitle : { absolute: meta.seoTitle };
+
   return {
-    title: meta.title,
+    title,
     description: meta.description,
     alternates: {
       canonical: meta.url,
@@ -66,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: meta.description,
       type: 'article',
       url: meta.url,
-      siteName: 'Harshit Agarwal Portfolio',
+      siteName: SITE_NAME,
       publishedTime: meta.datePublished,
       modifiedTime: meta.dateModified,
       authors: [SITE_URL],

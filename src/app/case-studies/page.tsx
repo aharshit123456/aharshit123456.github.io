@@ -2,15 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { liveJourneys } from '../blog/postNav';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Case Studies',
   description: 'Deep-dive case studies: the Building FamCare series (system design, slots and pricing, golden screens, Flutter OTA, alerting, voice AI, live captions, demand analytics, CRM, incidents and AWS infrastructure), plus the FamCARE marketplace, shoppin\' AI discovery, and WHAM! OTT video engine.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/case-studies',
-  },
-};
+  path: '/case-studies',
+});
 
 // Only posts that exist, numbered in series order.
 const FAMCARE_STUDIES = (liveJourneys().find((j) => j.id === 'famcare')?.stages ?? [])

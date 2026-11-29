@@ -557,6 +557,7 @@
     "id": "the-starry-night",
     "slug": "the-starry-night",
     "title": "Cosmic Turbulence: Appreciating Van Gogh's Starry Night in Pixels",
+    "seoTitle": "Van Gogh's Starry Night in Pixel Art",
     "date": "2026-05-18",
     "author": "Harshit Agarwal",
     "file": "/blogs/the-starry-night.md"
@@ -565,6 +566,7 @@
     "id": "vercels-running-os",
     "slug": "vercels-running-os",
     "title": "Running a Real Linux OS on a Vercel-Hosted Website: A WebAssembly Miracle",
+    "seoTitle": "Running a Real Linux OS on a Vercel Site with WebAssembly",
     "date": "2026-05-17",
     "author": "Harshit Agarwal",
     "file": "/blogs/vercels-running-os.md"
@@ -573,6 +575,7 @@
     "id": "famcare-marketplace",
     "slug": "famcare-marketplace",
     "title": "FamCARE Distributed Marketplace",
+    "seoTitle": "Building FamCare's Hyper-Local Care Marketplace",
     "date": "2026-05-16",
     "author": "Harshit Agarwal",
     "file": "/blogs/famcare-marketplace.md"
@@ -581,6 +584,7 @@
     "id": "famcare-pricing-engine",
     "slug": "famcare-pricing-engine",
     "title": "FamCARE Pricing Engine",
+    "seoTitle": "FamCare's Promotional Pricing Engine and Session Extensions",
     "date": "2026-05-16",
     "author": "Harshit Agarwal",
     "file": "/blogs/famcare-pricing-engine.md"

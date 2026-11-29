@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Reading',
   description: 'Book recommendations, reading logs, and notes by Harshit Agarwal.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/reading',
-  },
-};
+  path: '/reading',
+});
 
 export default function ReadingPage() {
   return (

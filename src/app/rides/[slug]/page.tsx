@@ -3,6 +3,7 @@ import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
 import { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/seo';
 import '../../blog/blog.css';
 import '../rides.css';
 import InteractiveArticle from '@/components/portfolio/InteractiveArticle';
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${title} — Rides`, description,
     alternates: { canonical: url }, keywords: ride.meta?.keywords,
-    openGraph: { title, description, url, type: 'article', siteName: 'Harshit Agarwal Portfolio', publishedTime: ride.meta?.date },
+    openGraph: { title, description, url, type: 'article', siteName: SITE_NAME, publishedTime: ride.meta?.date },
     twitter: { card: 'summary_large_image', title, description, creator: '@aharshit123456' },
     authors: [{ name: 'Harshit Agarwal', url: SITE_URL }],
   };

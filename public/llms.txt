@@ -1,6 +1,6 @@
 # Harshit Agarwal
 
-> Expert Fullstack Engineer, AI Researcher, and Product Architect specializing in high-performance backend systems, cross-platform mobile ecosystems, and advanced Machine Learning pipelines.
+> AI Researcher in Computational Neuroscience and fullstack engineer. Researches deep learning for gait analysis, Alzheimer's progression and EEG decoding, and builds high-performance backend systems, cross-platform mobile apps and machine learning pipelines.
 
 - **Main Portfolio:** https://www.aharshit123456.space/
 - **GitHub:** https://github.com/aharshit123456

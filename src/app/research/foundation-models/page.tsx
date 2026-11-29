@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Foundation Models Research',
   description: 'Optimizing transformers, rewiring self-attention mechanisms, and scaling multimodal VLLM systems.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/research/foundation-models',
-  },
-};
+  path: '/research/foundation-models',
+});
 
 export default function FoundationModelsPage() {
   return (

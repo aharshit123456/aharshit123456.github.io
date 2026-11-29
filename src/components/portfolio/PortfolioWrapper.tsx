@@ -1473,7 +1473,8 @@ export default function Portfolio() {
             <div className="login-profile">
               <img src="profile_new.jpg" alt="Harshit Agarwal" />
             </div>
-            <h1>Harshit Agarwal</h1>
+            {/* Not an <h1>: the page's single H1 lives in the server-rendered section of app/page.tsx. */}
+            <p className="login-name">Harshit Agarwal</p>
             <p className="login-domain">aharshit123456.space</p>
             <div className="login-input-group">
               <input

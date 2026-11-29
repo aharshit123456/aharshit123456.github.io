@@ -4,14 +4,13 @@ import fs from 'fs';
 import path from 'path';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Work Experience',
   description: 'Read the detailed professional work experience history of Harshit Agarwal.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/experience',
-  },
-};
+  path: '/experience',
+});
 
 export default async function ExperienceIndexPage() {
   const experiencesDirectory = path.join(process.cwd(), 'public/experiences');

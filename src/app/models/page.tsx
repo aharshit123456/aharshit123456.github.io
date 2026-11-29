@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Models',
   description: 'Trained deep learning model weights, fine-tuned transformer checkpoints, and inference pipelines.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/models',
-  },
-};
+  path: '/models',
+});
 
 export default function ModelsPage() {
   return (

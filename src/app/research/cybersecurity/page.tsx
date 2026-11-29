@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Cybersecurity Research',
   description: 'Vulnerability exploitability prediction models, fine-tuned transformer networks, and CTF achievements.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/research/cybersecurity',
-  },
-};
+  path: '/research/cybersecurity',
+});
 
 export default function CybersecurityPage() {
   return (

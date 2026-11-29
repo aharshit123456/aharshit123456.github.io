@@ -115,8 +115,8 @@ export default function RootLayout({
                   "@type": "ProfilePage",
                   "@id": "https://www.aharshit123456.space/#profilepage",
                   "url": "https://www.aharshit123456.space/",
-                  "name": "Harshit Agarwal | Fullstack Engineer & AI Researcher Portfolio",
-                  "description": "Professional space and portfolio of Harshit Agarwal, Fullstack Architect & AI Specialist.",
+                  "name": "Harshit Agarwal | AI Researcher | Computational Neuroscience",
+                  "description": "Research portfolio and tech blog of Harshit Agarwal, an AI researcher in computational neuroscience and a fullstack engineer.",
                   "mainEntity": {
                     "@id": "https://www.aharshit123456.space/#person"
                   }
@@ -135,8 +135,8 @@ export default function RootLayout({
                     "https://scholar.google.com/citations?user=VSiAoGoAAAAJ&hl=en",
                     "https://www.wikidata.org/wiki/Q140373207"
                   ],
-                  "jobTitle": "Fullstack Engineer & AI Researcher",
-                  "description": "Harshit Agarwal is a high-performance Fullstack Engineer and AI Researcher specializing in scalable backend architectures, cross-platform mobile ecosystems, and advanced Machine Learning pipelines.",
+                  "jobTitle": "AI Researcher, Computational Neuroscience",
+                  "description": "Harshit Agarwal is an AI researcher working in computational neuroscience and a fullstack engineer who builds scalable backend architectures, cross-platform mobile apps and machine learning pipelines.",
                   "knowsAbout": [
                     "Fullstack Development", "AI/ML", "FastAPI", "Flutter", "Next.js", 
                     "System Architecture", "Scalable Systems", "Python", "Cloud Infrastructure",

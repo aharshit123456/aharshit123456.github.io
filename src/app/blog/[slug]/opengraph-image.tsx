@@ -134,7 +134,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '18px', color: '#ffffff', fontWeight: 600 }}>Harshit Agarwal</span>
-              <span style={{ fontSize: '14px', color: '#a0a5b5' }}>Fullstack Engineer & AI Researcher</span>
+              <span style={{ fontSize: '14px', color: '#a0a5b5' }}>AI Researcher | Computational Neuroscience</span>
             </div>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>

@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import '../../blog/blog.css';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Drug Discovery Research',
   description: 'AI-driven molecular generation, graph neural networks for target binding affinity prediction.',
-  alternates: {
-    canonical: 'https://www.aharshit123456.space/research/drug-discovery',
-  },
-};
+  path: '/research/drug-discovery',
+});
 
 export default function DrugDiscoveryPage() {
   return (
