@@ -11,160 +11,138 @@
   :root {
     --ink: #161a21; --ink-2: #3c4452; --muted: #6b7482; --line: #e3e7ee; --soft: #f4f6f9;
     --blue: #1f5fa8; --blue-soft: #e8f0fa; --orange: #d9822b; --orange-ink: #a35a12; --orange-soft: #fcefe1;
-    --hero: #0f141c;
+    --hero: #0f141c; --road: #2a2f38;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
   body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
-         font-size: 9.9px; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+         font-size: 9.6px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
   a { color: inherit; text-decoration: none; }
   .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
 
   /* ---------- hero ---------- */
-  .hero { background: var(--hero); color: #fff; padding: 22px 30px 18px; position: relative; overflow: hidden; }
+  .hero { background: var(--hero); color: #fff; padding: 20px 28px 16px; position: relative; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0;
     background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 18px 18px; }
-  .hero::after { content: ""; position: absolute; right: -60px; top: -80px; width: 300px; height: 300px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(31,95,168,.55), rgba(31,95,168,0) 70%); }
-  .hero-inner { position: relative; z-index: 1; display: flex; gap: 20px; align-items: center; }
-  .avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; flex: none; }
-  .name { font-size: 34px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
-  .role { margin-top: 6px; font-size: 13px; font-weight: 600; color: #9cc3f0; }
+    background-size: 16px 16px; }
+  .hero::after { content: ""; position: absolute; right: -40px; top: -90px; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,130,43,.35), rgba(31,95,168,.25) 45%, rgba(0,0,0,0) 70%); }
+  .hero-inner { position: relative; z-index: 1; display: flex; gap: 18px; align-items: center; }
+  .avatar { width: 86px; height: 86px; border-radius: 18px; object-fit: cover; border: 3px solid #fff; flex: none; transform: rotate(-3deg);
+            box-shadow: 4px 4px 0 var(--orange); }
+  .name { font-size: 33px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
+  .role { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: #9cc3f0; }
   .role .sep { color: #5b6b80; margin: 0 6px; }
-  .tagline { margin-top: 6px; font-size: 10.5px; color: #c7cfdb; max-width: 470px; }
-  .contacts { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tagline { margin-top: 5px; font-size: 10.5px; color: #c7cfdb; max-width: 520px; }
+  .contacts { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 5px; }
   .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-          background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 8.8px; color: #e6ebf2; }
-  .chip i { color: #9cc3f0; font-size: 9px; }
+          background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 8.6px; color: #e6ebf2; }
+  .chip i { color: #f2b36d; font-size: 9px; }
 
-  /* ---------- body ---------- */
-  .body { padding: 16px 30px 0; display: flex; flex-direction: column; gap: 15px; flex: 1; }
+  .body { padding: 14px 28px 0; display: flex; flex-direction: column; gap: 13px; flex: 1; }
   h2 { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue);
        display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2 .hint { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 8.4px; order: 2; }
 
-  /* stat tiles */
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-  .stat { background: var(--soft); border-radius: 8px; padding: 11px 10px 10px; border-top: 3px solid var(--blue); }
-  .stat .v { font-size: 24px; font-weight: 700; letter-spacing: -.4px; line-height: 1.05; }
-  .stat .l { margin-top: 3px; font-size: 8.3px; color: var(--ink-2); line-height: 1.25; }
-  .stat .s { margin-top: 2px; font-size: 7.6px; color: var(--muted); }
-  .stat.research { border-top-color: var(--orange); }
+  /* ---------- things I've built ---------- */
+  .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .tile { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .shot { height: 170px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .shot img.cover { width: 100%; height: 100%; object-fit: cover; }
+  .shot img.phone { height: 152px; border-radius: 10px; border: 2px solid #11151b; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+  .shot img.phone.tilt-l { transform: rotate(-4deg) translateY(4px); }
+  .shot img.phone.tilt-r { transform: rotate(4deg) translateY(4px); }
+  .shot .badge { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
+                 border-radius: 999px; background: rgba(15,20,28,.82); color: #fff; font-size: 7.8px; font-weight: 600; z-index: 2; }
+  .shot .badge img { height: 11px; border-radius: 3px; }
+  .cap { padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .cap .t { font-size: 10.6px; font-weight: 700; line-height: 1.2; }
+  .cap .d { font-size: 8.5px; color: var(--ink-2); line-height: 1.3; }
+  .cap .hard { margin-top: auto; align-self: flex-start; font-size: 7.6px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px;
+               background: var(--blue-soft); color: #18487f; }
+  .cap .hard.res { background: var(--orange-soft); color: var(--orange-ink); }
+  .bg-teal { background: linear-gradient(160deg, #0d6b63, #08413d); }
+  .bg-pixel { background: #7fb85a; background-image: linear-gradient(rgba(0,0,0,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(0,0,0,.06) 2px, transparent 2px); background-size: 12px 12px; }
+  .bg-arch { background: #f6f8fb; padding: 22px 8px 6px; }
+  .bg-arch svg { width: 100%; height: 100%; }
 
-  /* timeline */
-  .timeline { position: relative; }
-  .tl-grid { display: grid; grid-template-columns: 118px 1fr; row-gap: 4px; align-items: center; }
-  .tl-label { font-size: 8.6px; font-weight: 600; color: var(--ink); white-space: nowrap; display: flex; align-items: center; gap: 5px; }
-  .tl-label .dot { width: 7px; height: 7px; border-radius: 2px; flex: none; }
-  .tl-track { position: relative; height: 18px; }
-  .tl-bar { position: absolute; top: 3.5px; height: 11px; border-radius: 4px; }
-  .tl-bar.ind { background: var(--blue); }
-  .tl-bar.res { background: var(--orange); }
-  .tl-bar.ongoing::after { content: ""; position: absolute; right: -6px; top: 0; border-left: 6px solid currentColor;
-                           border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
-  .tl-bar.ind.ongoing { color: var(--blue); }
-  .tl-bar.res.ongoing { color: var(--orange); }
-  .tl-bar.faint { opacity: .45; }
-  .tl-note { position: absolute; top: 0; font-size: 8px; color: var(--muted); white-space: nowrap; line-height: 18px; }
-  .tl-axis { display: grid; grid-template-columns: 118px 1fr; margin-top: 3px; }
-  .tl-years { position: relative; height: 12px; border-top: 1px solid var(--line); }
-  .tl-years span { position: absolute; top: 2px; font-size: 7.8px; color: var(--muted); transform: translateX(-50%); }
-  .tl-years span.tick::before { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 3px; background: var(--line); }
-  .tl-gridlines { position: absolute; left: 118px; right: 0; top: 0; bottom: 15px; pointer-events: none; }
-  .tl-gridlines i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-  .legend { display: flex; gap: 12px; font-size: 8px; color: var(--ink-2); margin-left: auto; }
-  .legend span { display: inline-flex; align-items: center; gap: 4px; }
-  .legend b { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  /* ---------- the road ---------- */
+  .roadwrap { position: relative; height: 146px; }
+  .road { position: absolute; left: 0; right: 0; top: 60px; height: 18px; background: var(--road); border-radius: 9px; }
+  .road::after { content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 2px;
+                 background: repeating-linear-gradient(90deg, #f2c14e 0 10px, transparent 10px 20px); }
+  .year { position: absolute; top: 63px; font-size: 7.8px; font-weight: 700; color: #cfd5de; transform: translateX(-50%); z-index: 2;
+          background: var(--road); padding: 0 4px; line-height: 12px; }
+  .pin { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 1; }
+  .pin .lbl { font-size: 8.3px; font-weight: 700; white-space: nowrap; padding: 2px 7px; border-radius: 6px; color: #fff; }
+  .pin .sub { font-size: 7.4px; color: var(--muted); white-space: nowrap; }
+  .pin .stem { width: 2px; }
+  .pin.ind .lbl, .pin.ind .stem { background: var(--blue); }
+  .pin.res .lbl, .pin.res .stem { background: var(--orange); }
+  .pin.down { flex-direction: column-reverse; }
+  .bike { position: absolute; width: 86px; z-index: 3; top: 16px; }
+  .bike-tag { position: absolute; z-index: 3; top: 82px; font-size: 7.6px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: center; transform: translateX(-50%); }
+  .bike-tag span { display: block; font-weight: 500; color: var(--muted); }
 
-  /* two columns */
-  .cols { display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px; }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; background: #fff; }
+  /* ---------- bottom row ---------- */
+  .row3 { display: grid; grid-template-columns: 1.05fr 1fr 0.95fr; gap: 9px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fff; height: calc(100% - 23px); }
+  .card.gh { background: #0d1117; border-color: #0d1117; color: #e6edf3; }
+  .gh .head { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; margin-bottom: 7px; }
+  .gh .head i { font-size: 13px; }
+  .repo { margin-bottom: 7px; }
+  .repo .rn { font-size: 9.4px; font-weight: 700; color: #7cb7ff; }
+  .repo .rn .meta { font-weight: 500; color: #8b949e; font-size: 7.8px; margin-left: 4px; }
+  .pr { display: flex; gap: 5px; align-items: baseline; font-size: 8.2px; color: #c9d1d9; margin-top: 2px; }
+  .merged { font-size: 6.8px; font-weight: 700; color: #fff; background: #8957e5; padding: 0 5px; border-radius: 999px; flex: none; }
+  .merged i { font-size: 6.5px; margin-right: 2px; }
 
-  /* famcare */
-  .fam-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .fam-head img { width: 26px; height: 26px; border-radius: 6px; }
-  .fam-head .t { font-size: 11px; font-weight: 700; }
-  .fam-head .st { font-size: 8.2px; color: var(--muted); }
-  .fam-body { display: flex; gap: 10px; }
-  .phones { display: flex; gap: 5px; flex: none; }
-  .phones img { width: 64px; border-radius: 9px; border: 2px solid #1d232c; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
-  .arch { flex: 1; }
-  .arch svg { width: 100%; height: auto; display: block; }
-  .bullets { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
-  .bullets div { display: flex; gap: 5px; font-size: 8.4px; color: var(--ink-2); }
-  .bullets i { color: var(--blue); font-size: 8px; margin-top: 2px; width: 10px; text-align: center; }
-
-  .mini { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-  .mini img.logo { height: 16px; }
-  .mini .shots { display: flex; gap: 4px; }
-  .mini .shots img { width: 30px; border-radius: 5px; border: 1.5px solid #1d232c; }
-  .mini .txt { font-size: 8.4px; color: var(--ink-2); }
-  .mini .txt b { color: var(--ink); }
-
-  /* open source */
-  .oss { display: flex; flex-direction: column; gap: 6px; }
-  .repo { display: flex; gap: 8px; align-items: flex-start; }
-  .repo .ic { width: 22px; height: 22px; border-radius: 6px; background: var(--hero); color: #fff; display: grid; place-items: center; font-size: 11px; flex: none; }
-  .repo .rn { font-size: 9.4px; font-weight: 700; }
-  .repo .rn .stars { font-weight: 500; color: var(--muted); font-size: 8px; margin-left: 4px; }
-  .repo .pr { font-size: 8.3px; color: var(--ink-2); }
-  .repo .pr b { color: var(--blue); font-weight: 600; }
-  .merged { display: inline-block; font-size: 7px; font-weight: 700; letter-spacing: .4px; color: #fff; background: #6f42c1;
-            padding: 0 5px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
-
-  /* research chart */
-  .chart-title { font-size: 9.4px; font-weight: 700; }
-  .chart-sub { font-size: 8px; color: var(--muted); margin-bottom: 5px; }
-  .bars { display: grid; grid-template-columns: 96px 1fr; row-gap: 3px; align-items: center; }
-  .bars .g { font-size: 8.2px; color: var(--ink-2); font-weight: 600; grid-column: 1 / -1; margin-top: 3px; }
-  .bars .k { font-size: 7.9px; color: var(--ink-2); }
+  .chart-title { font-size: 10px; font-weight: 700; }
+  .chart-sub { font-size: 7.8px; color: var(--muted); margin-bottom: 4px; }
+  .bars { display: grid; grid-template-columns: 70px 1fr; row-gap: 2px; align-items: center; }
+  .bars .g { font-size: 7.9px; color: var(--ink-2); font-weight: 700; grid-column: 1 / -1; margin-top: 3px; }
+  .bars .k { font-size: 7.6px; color: var(--ink-2); }
   .bars .track { position: relative; height: 10px; }
   .bars .fill { position: absolute; left: 0; top: 1px; height: 8px; border-radius: 0 4px 4px 0; }
-  .bars .fill.ours { background: var(--orange); }
-  .bars .fill.base { background: #b9c1cd; }
-  .bars .val { position: absolute; top: -1px; font-size: 7.9px; color: var(--ink); font-weight: 600; }
-  .bars .axis { grid-column: 2; position: relative; height: 10px; border-top: 1px solid var(--line); margin-top: 2px; }
-  .bars .axis span { position: absolute; top: 1px; font-size: 7px; color: var(--muted); transform: translateX(-50%); }
-  .pubs { margin-top: 7px; display: flex; gap: 5px; flex-wrap: wrap; }
-  .pub { font-size: 7.9px; padding: 2px 7px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-ink); font-weight: 600; }
+  .bars .fill.ours { background: var(--orange); } .bars .fill.base { background: #b9c1cd; }
+  .bars .val { position: absolute; top: -1px; font-size: 7.6px; font-weight: 700; }
+  .pubs { margin-top: 7px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .pub { font-size: 7.5px; padding: 1.5px 6px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-ink); font-weight: 600; }
   .pub.pending { background: var(--soft); color: var(--ink-2); font-weight: 500; }
 
-  /* bottom row */
-  .bottom { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
-  .tools { display: grid; grid-template-columns: 70px 1fr; row-gap: 7px; align-items: start; }
-  .tools .k { font-size: 8.2px; font-weight: 700; color: var(--ink); padding-top: 2px; }
+  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 7px; }
+  .ico { aspect-ratio: 1; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-size: 15px; color: var(--ink); }
+  .ico > div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .ico span { font-size: 6.6px; color: var(--muted); }
   .tags { display: flex; flex-wrap: wrap; gap: 3px; }
-  .tag { font-size: 8.4px; padding: 2px 7px; border-radius: 4px; background: var(--blue-soft); color: #18487f; }
-  .off { display: flex; gap: 10px; align-items: center; }
-  .off img { width: 120px; }
-  .off ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .off li { font-size: 8.4px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
-  .off li i { color: var(--orange); width: 11px; text-align: center; }
+  .tag { font-size: 7.8px; padding: 1.5px 6px; border-radius: 4px; background: var(--blue-soft); color: #18487f; }
 
-  .footer { margin-top: auto; padding: 8px 30px 10px; display: flex; justify-content: space-between; align-items: center;
-            font-size: 8.2px; color: var(--muted); border-top: 1px solid var(--line); }
-  .footer .marks { display: flex; gap: 10px; align-items: center; }
-  .footer .marks img { height: 20px; opacity: .9; }
+  .footer { margin-top: auto; padding: 9px 28px 11px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            font-size: 8.3px; color: var(--ink-2); border-top: 1px solid var(--line); }
+  .off { display: flex; gap: 12px; align-items: center; }
+  .off span { display: inline-flex; gap: 5px; align-items: center; }
+  .off i { color: var(--orange); }
+  .marks { display: flex; gap: 8px; align-items: center; }
+  .marks img { height: 19px; }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- ===== hero ===== -->
   <header class="hero">
     <div class="hero-inner">
       <img class="avatar" src="../../public/profile_new.jpg" alt="Harshit Agarwal">
       <div>
         <div class="name">Harshit Agarwal</div>
         <div class="role">Full-Stack Architect<span class="sep">/</span>AI Researcher<span class="sep">/</span>Computational Neuroscience</div>
-        <div class="tagline">I design, ship and run production systems end to end, from Postgres row locks to Terraform and LLM agents, and study the brain with deep learning on the side.</div>
+        <div class="tagline">I build products end to end: the app, the backend and the cloud underneath. On the side, I teach models to read brain signals.</div>
         <div class="contacts">
           <a class="chip" href="https://www.aharshit123456.space"><i class="fa-solid fa-globe"></i>aharshit123456.space</a>
           <a class="chip" href="mailto:aharshit123456@gmail.com"><i class="fa-solid fa-envelope"></i>aharshit123456@gmail.com</a>
           <a class="chip" href="https://github.com/aharshit123456"><i class="fa-brands fa-github"></i>aharshit123456</a>
           <a class="chip" href="https://www.linkedin.com/in/aharshit123456/"><i class="fa-brands fa-linkedin"></i>aharshit123456</a>
-          <a class="chip" href="https://www.aharshit123456.space/blog"><i class="fa-solid fa-pen-nib"></i>37 blog posts</a>
+          <a class="chip" href="https://www.aharshit123456.space/blog"><i class="fa-solid fa-pen-nib"></i>blog</a>
           <span class="chip"><i class="fa-solid fa-location-dot"></i>Bengaluru</span>
         </div>
       </div>
@@ -173,223 +151,205 @@
 
   <main class="body">
 
-    <!-- ===== stats ===== -->
     <section>
-      <h2>By the numbers</h2>
-      <div class="stats">
-        <div class="stat"><div class="v">1,400+</div><div class="l">API routes in the backend I architected</div><div class="s">FamCARE</div></div>
-        <div class="stat"><div class="v">1,470+</div><div class="l">pull requests authored</div><div class="s">FamCARE, 8 repos</div></div>
-        <div class="stat"><div class="v">~7,000</div><div class="l">automated backend tests</div><div class="s">FamCARE</div></div>
-        <div class="stat"><div class="v">30–40M</div><div class="l">catalogue items in multimodal search</div><div class="s">shoppin'</div></div>
-        <div class="stat"><div class="v">18k<span style="font-size:13px">★</span></div><div class="l">combined stars of repos I've merged into</div><div class="s">bifrost, bitchat</div></div>
-        <div class="stat research"><div class="v">2</div><div class="l">peer-reviewed papers</div><div class="s">Springer, AIP · more in the pipeline</div></div>
+      <h2>Things I've built <span class="hint">and the hard part of each</span></h2>
+      <div class="wall">
+
+        <div class="tile">
+          <div class="shot bg-teal">
+            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span>
+            <img class="phone tilt-l" src="../../public/assets/famcare/case-studies/voice-live.webp" alt="">
+            <img class="phone tilt-r" src="img/famcare-home-night.png" alt="">
+          </div>
+          <div class="cap"><div class="t">A voice agent that only drafts</div>
+            <div class="d">Parents talk for three minutes and an LLM fills in the care profile. Nothing saves until they confirm.</div>
+            <span class="hard">LiveKit · ordered drafts · evals</span></div>
+        </div>
+
+        <div class="tile">
+          <div class="shot"><img class="cover" src="../../public/assets/shoppin/archive/vibe-search.webp" alt="">
+            <span class="badge"><img src="../../public/assets/shoppin/strawberry.webp" alt="">shoppin'</span></div>
+          <div class="cap"><div class="t">Search by vibe, then try it on</div>
+            <div class="d">Type "old money aesthetics", get the outfits. Visual search and diffusion try-on over millions of products.</div>
+            <span class="hard">CLIP / DINOv2 · YOLO · scrapers</span></div>
+        </div>
+
+        <div class="tile">
+          <div class="shot bg-pixel">
+            <span class="badge">Kurukuru · CosQ</span>
+            <img class="phone tilt-l" src="../../public/assets/cosq/screens/kk-plan-ride.webp" alt="">
+            <img class="phone" src="../../public/assets/cosq/screens/kk-trip-complete.webp" alt="">
+            <img class="phone tilt-r" src="../../public/assets/cosq/screens/kk-quest-book-cover.webp" alt="">
+          </div>
+          <div class="cap"><div class="t">A ride-sharing game for campus</div>
+            <div class="d">Share rides, earn coins, unfog the map as you explore. One Go binary runs all of it.</div>
+            <span class="hard">compare-and-set trips · PostGIS</span></div>
+        </div>
+
+        <div class="tile">
+          <div class="shot"><img class="cover" style="object-position: top" src="../../public/assets/famcare/case-studies/gold-diff.webp" alt="">
+            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span></div>
+          <div class="cap"><div class="t">Every screen, checked on every PR</div>
+            <div class="d">CI renders each app screen and diffs it against the last good image, with the clock frozen.</div>
+            <span class="hard">golden tests · LD_PRELOAD clock shim</span></div>
+        </div>
+
+        <div class="tile">
+          <div class="shot"><img class="cover" src="../../public/assets/niser/orb-slam3/orb-matching-demo.webp" alt="">
+            <span class="badge">SMLab · NISER</span></div>
+          <div class="cap"><div class="t">Phones on a drone</div>
+            <div class="d">Synced iPhones flown with a Raspberry Pi, streaming LiDAR, IMU and GPS over a socket protocol I wrote.</div>
+            <span class="hard res">sensor fusion · SLAM · ROS 2</span></div>
+        </div>
+
+        <div class="tile">
+          <div class="shot bg-arch">
+            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span>
+            <svg viewBox="0 0 240 132" font-family="Avenir Next, Helvetica Neue, Arial" font-size="7">
+              <defs><marker id="a" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa4b2"/></marker></defs>
+              <g fill="#e8f0fa" stroke="#bcd0ea"><rect x="0" y="6" width="56" height="16" rx="4"/><rect x="61" y="6" width="56" height="16" rx="4"/><rect x="122" y="6" width="56" height="16" rx="4"/><rect x="183" y="6" width="57" height="16" rx="4"/></g>
+              <g fill="#18487f" text-anchor="middle" font-weight="600"><text x="28" y="16.5">Flutter app</text><text x="89" y="16.5">Caregiver app</text><text x="150" y="16.5">Admin</text><text x="211" y="16.5">Live tracking</text></g>
+              <g stroke="#9aa4b2" marker-end="url(#a)"><line x1="28" y1="23" x2="95" y2="36"/><line x1="89" y1="23" x2="112" y2="36"/><line x1="150" y1="23" x2="128" y2="36"/><line x1="211" y1="23" x2="145" y2="36"/></g>
+              <rect x="20" y="38" width="200" height="36" rx="6" fill="#161a21"/>
+              <text x="120" y="49" fill="#9cc3f0" font-weight="700" text-anchor="middle">one image · four roles on ECS</text>
+              <g font-weight="600" font-size="6.8" text-anchor="middle">
+                <rect x="28" y="54" width="42" height="14" rx="3" fill="#1f5fa8"/><text x="49" y="63.5" fill="#fff">API</text>
+                <rect x="75" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="96" y="63.5" fill="#fff">Scheduler</text>
+                <rect x="122" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="143" y="63.5" fill="#fff">Monitor</text>
+                <rect x="169" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="190" y="63.5" fill="#fff">Migrate</text>
+              </g>
+              <g stroke="#9aa4b2" marker-end="url(#a)"><line x1="80" y1="75" x2="62" y2="86"/><line x1="160" y1="75" x2="178" y2="86"/></g>
+              <rect x="20" y="88" width="96" height="16" rx="4" fill="#fff" stroke="#bcd0ea"/><text x="68" y="98.5" text-anchor="middle" font-weight="700">Postgres · row locks</text>
+              <rect x="124" y="88" width="96" height="16" rx="4" fill="#fff" stroke="#bcd0ea"/><text x="172" y="98.5" text-anchor="middle" font-weight="700">Redis · pub/sub</text>
+              <rect x="0" y="112" width="240" height="15" rx="4" fill="#fcefe1" stroke="#f0cfa6"/><text x="120" y="122" text-anchor="middle" fill="#a35a12" font-weight="700">everything in Terraform</text>
+            </svg>
+          </div>
+          <div class="cap"><div class="t">One backend, four apps</div>
+            <div class="d">I designed the platform, run it in production, and write the postmortems when it breaks.</div>
+            <span class="hard">FastAPI · Postgres · AWS · Terraform</span></div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ===== timeline ===== -->
-    <section class="timeline">
-      <h2>Journey <span class="legend"><span><b style="background:var(--blue)"></b>Industry</span><span><b style="background:var(--orange)"></b>Research</span></span></h2>
-      <div id="tl"></div>
+    <section>
+      <h2>The road so far <span class="hint"><b style="color:var(--blue)">■</b> building &nbsp; <b style="color:var(--orange)">■</b> research</span></h2>
+      <div class="roadwrap" id="road"></div>
     </section>
 
-    <!-- ===== famcare + oss/research ===== -->
-    <section class="cols">
+    <section class="row3">
       <div>
-        <h2>What I build</h2>
+        <h2>Open source</h2>
+        <div class="card gh">
+          <div class="head"><i class="fa-brands fa-github"></i>merged upstream</div>
+          <div class="repo"><div class="rn">maximhq/bifrost<span class="meta">Go · LLM gateway · 10k ★</span></div>
+            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#8528</span>aliases now respect budgets and rate limits</div>
+            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#8492</span>prices stop drifting between syncs</div></div>
+          <div class="repo"><div class="rn">bitchat-android<span class="meta">Kotlin · mesh chat · 8k ★</span></div>
+            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#743</span>verify Schnorr signatures on Nostr events</div></div>
+          <div class="repo" style="margin-bottom:0"><div class="rn">gaitSetPy<span class="meta">Python · maintainer</span></div>
+            <div class="pr">gait-analysis library, shipped on conda-forge</div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Research</h2>
         <div class="card">
-          <div class="fam-head">
-            <img src="../../public/assets/famcare/famcare-icon.webp" alt="">
-            <div><div class="t">FamCARE · Lead Full-Stack Architect &amp; Engineering Lead</div>
-            <div class="st">In-home care marketplace · Feb 2026 – present · one backend, four apps</div></div>
-          </div>
-          <div class="fam-body">
-            <div class="phones">
-              <img src="img/famcare-home-night.png" alt="FamCARE home screen (golden test render)">
-              <img src="img/famcare-booking-toddler.png" alt="FamCARE booking screen (golden test render)">
-            </div>
-            <div class="arch">
-              <svg viewBox="0 0 300 168" font-family="Avenir Next, Helvetica Neue, Arial" font-size="7.4">
-                <defs><marker id="a" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa4b2"/></marker></defs>
-                <!-- clients -->
-                <g fill="#e8f0fa" stroke="#bcd0ea">
-                  <rect x="0" y="0" width="70" height="22" rx="5"/><rect x="76" y="0" width="70" height="22" rx="5"/>
-                  <rect x="152" y="0" width="70" height="22" rx="5"/><rect x="228" y="0" width="72" height="22" rx="5"/>
-                </g>
-                <g fill="#18487f" text-anchor="middle">
-                  <text x="35" y="9.5" font-weight="600">Customer app</text><text x="35" y="18" fill="#3c4452">Flutter</text>
-                  <text x="111" y="9.5" font-weight="600">Caregiver app</text><text x="111" y="18" fill="#3c4452">React + Capacitor</text>
-                  <text x="187" y="9.5" font-weight="600">Admin</text><text x="187" y="18" fill="#3c4452">Next.js</text>
-                  <text x="264" y="9.5" font-weight="600">Live tracking</text><text x="264" y="18" fill="#3c4452">public page</text>
-                </g>
-                <g stroke="#9aa4b2" stroke-width="1" marker-end="url(#a)">
-                  <line x1="35" y1="23" x2="120" y2="36"/><line x1="111" y1="23" x2="140" y2="36"/>
-                  <line x1="187" y1="23" x2="160" y2="36"/><line x1="264" y1="23" x2="180" y2="36"/>
-                </g>
-                <!-- ecs -->
-                <rect x="20" y="38" width="260" height="50" rx="7" fill="#161a21"/>
-                <text x="30" y="50" fill="#9cc3f0" font-weight="700" font-size="7.8">ECS Fargate · one Docker image, four roles</text>
-                <g font-size="7.2" font-weight="600">
-                  <rect x="30" y="56" width="56" height="24" rx="4" fill="#1f5fa8"/><text x="58" y="66" fill="#fff" text-anchor="middle">API</text><text x="58" y="75" fill="#cfe0f5" text-anchor="middle" font-weight="400">FastAPI · asyncpg</text>
-                  <rect x="92" y="56" width="56" height="24" rx="4" fill="#2b3442"/><text x="120" y="66" fill="#fff" text-anchor="middle">Scheduler</text><text x="120" y="75" fill="#aab4c2" text-anchor="middle" font-weight="400">reconcilers</text>
-                  <rect x="154" y="56" width="56" height="24" rx="4" fill="#2b3442"/><text x="182" y="66" fill="#fff" text-anchor="middle">Monitor</text><text x="182" y="75" fill="#aab4c2" text-anchor="middle" font-weight="400">37 checks / 60 s</text>
-                  <rect x="216" y="56" width="56" height="24" rx="4" fill="#2b3442"/><text x="244" y="66" fill="#fff" text-anchor="middle">Migrate</text><text x="244" y="75" fill="#aab4c2" text-anchor="middle" font-weight="400">400+ migrations</text>
-                </g>
-                <g stroke="#9aa4b2" stroke-width="1" marker-end="url(#a)">
-                  <line x1="90" y1="89" x2="70" y2="102"/><line x1="150" y1="89" x2="150" y2="102"/><line x1="210" y1="89" x2="230" y2="102"/>
-                </g>
-                <!-- data -->
-                <g>
-                  <rect x="20" y="104" width="96" height="26" rx="5" fill="#fff" stroke="#bcd0ea"/>
-                  <text x="68" y="115" text-anchor="middle" font-weight="700" fill="#161a21">Aurora PostgreSQL</text>
-                  <text x="68" y="124" text-anchor="middle" fill="#6b7482">row locks · advisory locks</text>
-                  <rect x="122" y="104" width="56" height="26" rx="5" fill="#fff" stroke="#bcd0ea"/>
-                  <text x="150" y="115" text-anchor="middle" font-weight="700" fill="#161a21">Redis</text>
-                  <text x="150" y="124" text-anchor="middle" fill="#6b7482">pub/sub fan-out</text>
-                  <rect x="184" y="104" width="96" height="26" rx="5" fill="#fff" stroke="#bcd0ea"/>
-                  <text x="232" y="115" text-anchor="middle" font-weight="700" fill="#161a21">AI services</text>
-                  <text x="232" y="124" text-anchor="middle" fill="#6b7482">LiveKit · CP-SAT roster</text>
-                </g>
-                <!-- terraform band -->
-                <rect x="0" y="140" width="300" height="22" rx="5" fill="#fcefe1" stroke="#f0cfa6"/>
-                <text x="150" y="154" text-anchor="middle" fill="#a35a12" font-weight="600">All in Terraform · ~120 resources imported with zero changes</text>
-              </svg>
-            </div>
-          </div>
-          <div class="bullets">
-            <div><i class="fa-solid fa-lock"></i><span>Booking state machine under row locks, idempotent webhooks</span></div>
-            <div><i class="fa-solid fa-fire-extinguisher"></i><span>Led 3 postmortems: pool 5→25, OOM 27 MB→0.5 MB</span></div>
-            <div><i class="fa-solid fa-microphone"></i><span>LLM voice agent that only drafts, ~₹9 per interview</span></div>
-            <div><i class="fa-solid fa-images"></i><span>686-image golden-screen suite, 270 YAML scenarios</span></div>
-          </div>
-          <div class="mini">
-            <img class="logo" src="../../public/assets/shoppin/shoppin-logo.webp" alt="shoppin'">
-            <div class="shots">
-              <img src="../../public/assets/shoppin/1.webp" alt=""><img src="../../public/assets/shoppin/3.webp" alt="">
-            </div>
-            <div class="txt"><b>Founding ML Engineer.</b> Visual search on CLIP/DINOv2 + YOLO, diffusion try-on, scrapers for 200+ stores, EKS cluster moved India → US in one day.</div>
-          </div>
+          <div class="chart-title">Foundation Brain</div>
+          <div class="chart-sub">One frozen model for EEG + fNIRS, no task-specific training.</div>
+          <div class="bars" id="fb"></div>
+          <div class="pubs"><span class="pub">Springer · FACEIT 2026</span><span class="pub">AIP Conf. Proc.</span><span class="pub">ICCCN</span><span class="pub pending">INDICON · submitted</span></div>
         </div>
       </div>
-
-      <div style="display:flex; flex-direction:column; gap:12px;">
-        <div>
-          <h2>Open source</h2>
-          <div class="card oss">
-            <div class="repo"><div class="ic"><i class="fa-brands fa-golang"></i></div>
-              <div><div class="rn">maximhq/bifrost<span class="stars">★ 10k · LLM gateway</span></div>
-              <div class="pr"><b>#8528</b><span class="merged">MERGED</span> aliases honour budgets &amp; rate limits</div>
-              <div class="pr"><b>#8492</b><span class="merged">MERGED</span> deterministic pricing sync</div></div></div>
-            <div class="repo"><div class="ic"><i class="fa-brands fa-android"></i></div>
-              <div><div class="rn">bitchat-android<span class="stars">★ 8k · mesh chat</span></div>
-              <div class="pr"><b>#743</b><span class="merged">MERGED</span> Schnorr signature verification on Nostr events</div></div></div>
-            <div class="repo"><div class="ic"><i class="fa-brands fa-python"></i></div>
-              <div><div class="rn">gaitSetPy<span class="stars">maintainer</span></div>
-              <div class="pr">Gait-analysis library, shipped on <b>conda-forge</b></div></div></div>
-          </div>
-        </div>
-        <div>
-          <h2>Research</h2>
-          <div class="card">
-            <div class="chart-title">Foundation Brain · contrastive EEG + fNIRS pretraining</div>
-            <div class="chart-sub">Accuracy. A frozen, task-agnostic backbone vs a reference.</div>
-            <div class="bars" id="fb"></div>
-            <div class="pubs">
-              <span class="pub">FACEIT 2026 · Springer</span><span class="pub">AIP Conf. Proc. 2026</span>
-              <span class="pub">ICCCN · accepted</span><span class="pub pending">INDICON 2026 · submitted</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== tools + off the clock ===== -->
-    <section class="bottom">
       <div>
         <h2>Toolbox</h2>
-        <div class="tools">
-          <div class="k">Languages</div><div class="tags"><span class="tag">Python</span><span class="tag">Go</span><span class="tag">TypeScript</span><span class="tag">Dart</span><span class="tag">SQL</span><span class="tag">Swift</span><span class="tag">C</span></div>
-          <div class="k">Backend</div><div class="tags"><span class="tag">FastAPI</span><span class="tag">asyncpg</span><span class="tag">Postgres / PostGIS</span><span class="tag">Redis</span><span class="tag">WebSockets</span><span class="tag">Flutter</span><span class="tag">Next.js</span></div>
-          <div class="k">Infra</div><div class="tags"><span class="tag">AWS ECS · EKS · Aurora</span><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Prometheus</span></div>
-          <div class="k">AI / ML</div><div class="tags"><span class="tag">PyTorch</span><span class="tag">CLIP / DINOv2</span><span class="tag">YOLO</span><span class="tag">LiveKit</span><span class="tag">LLM agents</span><span class="tag">CP-SAT</span></div>
-        </div>
-      </div>
-      <div>
-        <h2>Off the clock</h2>
-        <div class="off">
-          <img src="../../public/assets/rides/cb350.png" alt="Honda CB350, pixel art">
-          <ul>
-            <li><i class="fa-solid fa-motorcycle"></i>Motorcycle rides, logged on the site</li>
-            <li><i class="fa-solid fa-hand-fist"></i>Kickboxing</li>
-            <li><i class="fa-solid fa-gamepad"></i>Builds pixel games for fun</li>
-            <li><i class="fa-solid fa-graduation-cap"></i>B.Tech CSE, KIIT · CGPA 8.9 · 2027</li>
-          </ul>
+        <div class="card">
+          <div class="icons">
+            <div class="ico"><div><i class="fa-brands fa-python"></i><span>Python</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-golang"></i><span>Go</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-js"></i><span>TS</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-swift"></i><span>Swift</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-aws"></i><span>AWS</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-docker"></i><span>Docker</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-react"></i><span>React</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-android"></i><span>Android</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-apple"></i><span>iOS</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-linux"></i><span>Linux</span></div></div>
+            <div class="ico"><div><i class="fa-brands fa-git-alt"></i><span>Git</span></div></div>
+            <div class="ico"><div><i class="fa-solid fa-brain"></i><span>PyTorch</span></div></div>
+          </div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Postgres / PostGIS</span><span class="tag">Redis</span><span class="tag">Flutter</span><span class="tag">Next.js</span><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">LiveKit</span><span class="tag">LLM agents</span></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>Full resume: aharshit123456.space/resume.pdf · Academic CV: aharshit123456.space/cv.pdf</span>
-    <span class="marks">
+    <div class="off">
+      <span><i class="fa-solid fa-motorcycle"></i>rides on Caduceus, my SP160</span>
+      <span><i class="fa-solid fa-hand-fist"></i>kickboxing</span>
+      <span><i class="fa-solid fa-gamepad"></i>pixel games</span>
+      <span><i class="fa-solid fa-graduation-cap"></i>B.Tech CSE, KIIT · CGPA 8.9 · 2027</span>
+    </div>
+    <div class="marks">
       <img src="../../public/assets/cosq/cosq-kurukuru-marks.webp" alt="CosQ and Kurukuru">
       <img src="../../public/assets/niser/niser-iiserb-marks.webp" alt="NISER and IISER Bhopal">
-    </span>
+    </div>
   </footer>
 </div>
 
 <script>
-  // ---- timeline (month resolution; x axis Jan 2023 .. Dec 2026) ----
-  const T0 = 2023, T1 = 2027;                 // start of 2023 .. start of 2027
-  const NOW = 2026 + 10.9/12;                 // late Nov 2026
-  const x = (y) => ((y - T0) / (T1 - T0)) * 100 + '%';
-  const m = (year, month) => year + (month - 1) / 12;
-  const rows = [
-    { k: 'ind', label: 'FamCARE',        from: m(2026,2),  to: NOW, on: true,  note: 'architect & eng lead' },
-    { k: 'ind', label: 'fulcrum.',       from: m(2026,7),  to: NOW, on: true,  note: 'CTO & co-founder' },
-    { k: 'ind', label: 'endorphind',     from: m(2026,1),  to: NOW, on: true,  note: 'part-time', faint: true },
-    { k: 'ind', label: "shoppin'",       from: m(2024,12), to: m(2025,12), note: 'founding ML engineer' },
-    { k: 'ind', label: 'CosQ · Kurukuru',from: m(2024,1),  to: NOW, on: true,  note: 'side projects', faint: true },
-    { k: 'res', label: 'Alohomora Labs', from: m(2025,1),  to: NOW, on: true,  note: 'research lead' },
-    { k: 'res', label: 'SMLab, NISER',   from: m(2024,5),  to: m(2024,12), note: 'drone sensor rig' },
-    { k: 'res', label: 'IISER Bhopal',   from: m(2024,6),  to: m(2024,8),  note: 'quantum' },
-    { k: 'res', label: 'EEG Lab, KIIT',  from: 2023,       to: 2025,       note: 'Emotiv EEG datasets' },
+  // ---- the road: Jan 2023 .. "now" (Nov 2026); the bike rides at the right end ----
+  const T0 = 2023, NOW = 2026 + 10.5 / 12;
+  const m = (y, mo) => y + (mo - 1) / 12;
+  const road = document.getElementById('road');
+  const BIKE = 86, W = road.clientWidth - BIKE + 10;   // the timeline ends where the bike stands
+  const px = (t) => 12 + ((t - T0) / (NOW - T0)) * (W - 24);
+  let h = '<div class="road"></div>';
+  for (let y = T0; y <= 2026; y++) h += `<div class="year" style="left:${px(y + 0.5)}px">${y}</div>`;
+  // tier: how far the label sits from the road, so close neighbours don't collide
+  const pins = [
+    { k: 'ind', d: 'up',   t: m(2024,1),  name: 'CosQ',       sub: 'side projects',    tier: 0 },
+    { k: 'res', d: 'up',   t: m(2024,6),  name: 'IISER',      sub: 'quantum',          tier: 0 },
+    { k: 'ind', d: 'up',   t: m(2024,12), name: "shoppin'",   sub: 'founding ML eng',  tier: 1 },
+    { k: 'ind', d: 'up',   t: m(2026,2),  name: 'FamCARE',    sub: 'architect & lead', tier: 1 },
+    { k: 'ind', d: 'up',   t: m(2026,7),  name: 'fulcrum.',   sub: 'co-founder',       tier: 0 },
+    { k: 'res', d: 'down', t: m(2023,3),  name: 'EEG Lab',    sub: 'KIIT',             tier: 0 },
+    { k: 'res', d: 'down', t: m(2024,5),  name: 'NISER',      sub: 'drone rig',        tier: 0 },
+    { k: 'res', d: 'down', t: m(2025,1),  name: 'Alohomora',  sub: 'research lead',    tier: 0 },
+    { k: 'ind', d: 'down', t: m(2026,1),  name: 'endorphind', sub: 'part-time',        tier: 0 },
   ];
-  const tl = document.getElementById('tl');
-  let html = '<div style="position:relative"><div class="tl-gridlines">';
-  for (let y = T0; y <= T1; y++) html += `<i style="left:${x(y)}"></i>`;
-  html += '</div><div class="tl-grid">';
-  for (const r of rows) {
-    const left = x(r.from), width = ((r.to - r.from) / (T1 - T0) * 100) + '%';
-    const end = ((r.to - T0) / (T1 - T0)) * 100;
-    const notePos = end > 80 ? `right:calc(${100 - ((r.from - T0)/(T1-T0))*100}% + 6px)` : `left:calc(${end}% + ${r.on ? 10 : 5}px)`;
-    html += `<div class="tl-label"><span class="dot" style="background:var(--${r.k === 'ind' ? 'blue' : 'orange'})"></span>${r.label}</div>
-      <div class="tl-track"><div class="tl-bar ${r.k} ${r.on ? 'ongoing' : ''} ${r.faint ? 'faint' : ''}" style="left:${left};width:${width}"></div>
-      <span class="tl-note" style="${notePos}">${r.note}</span></div>`;
+  for (const p of pins) {
+    const stem = p.tier ? 34 : 8;
+    if (p.d === 'up') {
+      h += `<div class="pin up ${p.k}" style="left:${px(p.t)}px; top:${60 - stem - 27}px"><span class="sub">${p.sub}</span><span class="lbl">${p.name}</span><span class="stem" style="height:${stem}px"></span></div>`;
+    } else {
+      h += `<div class="pin down ${p.k}" style="left:${px(p.t)}px; top:78px"><span class="sub">${p.sub}</span><span class="lbl">${p.name}</span><span class="stem" style="height:${stem}px"></span></div>`;
+    }
   }
-  html += '</div></div><div class="tl-axis"><div></div><div class="tl-years">';
-  for (let y = T0; y < T1; y++) html += `<span style="left:${x(y + 0.5)}">${y}</span>`;
-  html += '</div></div>';
-  tl.innerHTML = html;
+  const bikeX = road.clientWidth - BIKE;
+  h += `<img class="bike" style="left:${bikeX}px" src="../../public/assets/rides/sp160.png" alt="Pixel-art Honda SP160, Caduceus">`;
+  h += `<div class="bike-tag" style="left:${bikeX + BIKE / 2}px">Caduceus<span>my SP160 · now</span></div>`;
+  road.innerHTML = h;
 
-  // ---- Foundation Brain bars (single 0..0.7 scale) ----
+  // ---- Foundation Brain bars (single 0..0.7 scale, direct labels) ----
   const MAX = 0.7;
   const groups = [
-    { g: 'Word generation (in-task)', rows: [['Frozen backbone', 0.630, 'ours'], ['Supervised baseline', 0.673, 'base']] },
-    { g: 'Working memory (unseen task, zero-shot)', rows: [['Frozen backbone', 0.381, 'ours'], ['Chance', 0.333, 'base']] },
+    { g: 'Word generation', rows: [['Ours, frozen', 0.630, 'ours'], ['Supervised', 0.673, 'base']] },
+    { g: 'Unseen task, zero-shot', rows: [['Ours, frozen', 0.381, 'ours'], ['Chance', 0.333, 'base']] },
   ];
   let b = '';
   for (const grp of groups) {
     b += `<div class="g">${grp.g}</div>`;
     for (const [k, v, cls] of grp.rows) {
-      const w = (v / MAX) * 100;
-      b += `<div class="k">${k}</div><div class="track"><div class="fill ${cls}" style="width:${w}%"></div><span class="val" style="left:calc(${w}% + 4px)">${v.toFixed(3)}</span></div>`;
+      const w = (v / MAX) * 84;
+      b += `<div class="k">${k}</div><div class="track"><div class="fill ${cls}" style="width:${w}%"></div><span class="val" style="left:calc(${w}% + 3px)">${v.toFixed(2)}</span></div>`;
     }
   }
-  b += '<div class="axis">' + [0, 0.2, 0.4, 0.6].map(t => `<span style="left:${t / MAX * 100}%">${t.toFixed(1)}</span>`).join('') + '</div>';
   document.getElementById('fb').innerHTML = b;
+
   // Fail loudly in the build if anything spills past the page.
   const pg = document.querySelector('.page'), main = document.querySelector('.body');
-  document.title = (main.scrollHeight > main.clientHeight + 1 || pg.scrollHeight > pg.clientHeight + 1) ? 'OVERFLOW' : document.title;
+  if (main.scrollHeight > main.clientHeight + 1 || pg.scrollHeight > pg.clientHeight + 1) document.title = 'OVERFLOW';
 </script>
 </body>
 </html>
