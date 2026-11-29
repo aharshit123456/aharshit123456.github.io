@@ -2303,7 +2303,7 @@ export default function Portfolio() {
       {isLoggedIn && (
         <>
           <PixelRope playSound={playSound} triggerHaptic={triggerHaptic} isLowPowerMode={isLowPowerMode} />
-          <Dock
+          {activeSpace === 0 && <Dock
         items={isMobile ? [
           { id: 'messages', name: 'Messages', icon: 'https://img.icons8.com/color/512/imessage.png', onClick: () => { 
             playSound('funk'); 
@@ -2354,9 +2354,9 @@ export default function Portfolio() {
           { id: 'github', name: 'GitHub', icon: '/git.png', onClick: () => window.open('https://github.com/aharshit123456', '_blank') },
           { id: 'linkedin', name: 'LinkedIn', icon: '/linkedin.png', onClick: () => window.open('https://www.linkedin.com/in/aharshit123456/', '_blank') },
         ]}
-      />
+      />}
 
-      <Launchpad 
+      <Launchpad
         isOpen={isLaunchpadOpen}
         onClose={() => setIsLaunchpadOpen(false)}
         apps={[
