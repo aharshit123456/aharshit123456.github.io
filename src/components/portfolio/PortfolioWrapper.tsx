@@ -1441,6 +1441,13 @@ export default function Portfolio() {
                 <div className="blog-item">
                   <span className="date">--</span>
                   <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); openTab('resume-visual', 'Resume (Visual).pdf', <iframe src="resume-visual.pdf#toolbar=0" style={{ width: '100%', height: '100%', border: 'none' }}></iframe>, true); }} className="blog-link">Resume-Visual.pdf (View)</a>
+                    <a href="resume-visual.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
+                  </div>
+                </div>
+                <div className="blog-item">
+                  <span className="date">--</span>
+                  <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
                     <a href="#" onClick={(e) => { e.preventDefault(); openTab('resume-academic', 'Resume (Academic).pdf', <iframe src="resume-academic.pdf#toolbar=0" style={{ width: '100%', height: '100%', border: 'none' }}></iframe>, true); }} className="blog-link">Resume-Academic.pdf (View)</a>
                     <a href="resume-academic.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
                   </div>

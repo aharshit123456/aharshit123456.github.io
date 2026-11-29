@@ -4,352 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harshit Agarwal - Visual Resume</title>
-<!-- Rendered to public/resume-visual.pdf by documents/build.sh (headless Chrome, A4). -->
+<!-- Draft. Rendered to documents/build/resume-visual.pdf by documents/build.sh (headless Chrome, A4). Not published. -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@500;700&display=block">
 <style>
   @page { size: A4; margin: 0; }
+  /* One palette for the whole page. Road categories: blue = building, orange = research, purple = hacker roots. */
   :root {
-    --ink: #161a21; --ink-2: #3c4452; --muted: #6b7482; --line: #e3e7ee; --soft: #f4f6f9;
-    --blue: #1f5fa8; --blue-soft: #e8f0fa; --orange: #d9822b; --orange-ink: #a35a12; --orange-soft: #fcefe1;
-    --hero: #0f141c; --road: #2a2f38;
+    --ink: #1b2130; --ink-2: #4a5263; --muted: #7d8594; --line: #e4ddd0;
+    --paper: #fbf7ef; --card: #fffdf8;
+    --blue: #1f5fa8; --orange: #d9822b; --purple: #8957e5;
+    --blue-soft: #e7eef8; --orange-soft: #fbeedd; --purple-soft: #efe8fc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
-  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
-         font-size: 9.6px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 9.6px; line-height: 1.35;
+         background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
+  .px { font-family: "Silkscreen", monospace; }
+  .mono { font-family: "JetBrains Mono", Menlo, monospace; }
   .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
 
   /* ---------- hero ---------- */
-  .hero { background: var(--hero); color: #fff; padding: 20px 28px 16px; position: relative; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 16px 16px; }
-  .hero::after { content: ""; position: absolute; right: -40px; top: -90px; width: 320px; height: 320px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(217,130,43,.35), rgba(31,95,168,.25) 45%, rgba(0,0,0,0) 70%); }
-  .hero-inner { position: relative; z-index: 1; display: flex; gap: 18px; align-items: center; }
-  .avatar { width: 86px; height: 86px; border-radius: 18px; object-fit: cover; border: 3px solid #fff; flex: none; transform: rotate(-3deg);
-            box-shadow: 4px 4px 0 var(--orange); }
-  .name { font-size: 33px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
-  .role { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: #9cc3f0; }
-  .role .sep { color: #5b6b80; margin: 0 6px; }
-  .tagline { margin-top: 5px; font-size: 10.5px; color: #c7cfdb; max-width: 520px; }
-  .contacts { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 5px; }
-  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-          background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 8.6px; color: #e6ebf2; }
-  .chip i { color: #f2b36d; font-size: 9px; }
+  .hero { background: var(--ink); color: #fff; padding: 20px 28px 16px; display: flex; gap: 18px; align-items: center; position: relative; overflow: hidden; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .vitruvian { position: absolute; z-index: 0; right: 150px; top: -34px; height: 230px; opacity: .16; transform: rotate(-4deg); pointer-events: none; }
+  .avatar { width: 88px; height: 88px; border-radius: 16px; object-fit: contain; object-position: bottom; background: #fbf7ef; border: 3px solid #fff; box-shadow: 4px 4px 0 var(--purple); flex: none; }
+  .who { flex: 1; }
+  .name { font-size: 31px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
+  .role { margin-top: 5px; font-size: 11.8px; font-weight: 600; color: #b9cdea; }
+  .role i { font-style: normal; color: #5f6b80; margin: 0 6px; }
+  .term { margin-top: 8px; font-size: 8.6px; background: #0f131c; border: 1px solid #2c3446; border-radius: 6px; padding: 5px 8px; color: #c8d1df; max-width: 460px; }
+  .term .p { color: #b48cff; } .term .c { color: #7d8aa0; }
+  .contacts { display: flex; flex-direction: column; gap: 4px; font-size: 8.5px; color: #dde3ec; flex: none; }
+  .contacts a, .contacts span { display: flex; align-items: center; gap: 6px; }
+  .contacts i { width: 11px; text-align: center; color: #b48cff; }
 
-  .body { padding: 14px 28px 0; display: flex; flex-direction: column; gap: 13px; flex: 1; }
-  h2 { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue);
-       display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  h2 .hint { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 8.4px; order: 2; }
-
-  /* ---------- things I've built ---------- */
-  .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-  .tile { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .shot { height: 170px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .shot img.cover { width: 100%; height: 100%; object-fit: cover; }
-  .shot img.phone { height: 152px; border-radius: 10px; border: 2px solid #11151b; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
-  .shot img.phone.tilt-l { transform: rotate(-4deg) translateY(4px); }
-  .shot img.phone.tilt-r { transform: rotate(4deg) translateY(4px); }
-  .shot .badge { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
-                 border-radius: 999px; background: rgba(15,20,28,.82); color: #fff; font-size: 7.8px; font-weight: 600; z-index: 2; }
-  .shot .badge img { height: 11px; border-radius: 3px; }
-  .cap { padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
-  .cap .t { font-size: 10.6px; font-weight: 700; line-height: 1.2; }
-  .cap .d { font-size: 8.5px; color: var(--ink-2); line-height: 1.3; }
-  .cap .hard { margin-top: auto; align-self: flex-start; font-size: 7.6px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px;
-               background: var(--blue-soft); color: #18487f; }
-  .cap .hard.res { background: var(--orange-soft); color: var(--orange-ink); }
-  .bg-teal { background: linear-gradient(160deg, #0d6b63, #08413d); }
-  .bg-pixel { background: #7fb85a; background-image: linear-gradient(rgba(0,0,0,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(0,0,0,.06) 2px, transparent 2px); background-size: 12px 12px; }
-  .bg-arch { background: #f6f8fb; padding: 22px 8px 6px; }
-  .bg-arch svg { width: 100%; height: 100%; }
+  /* ---------- section heads ---------- */
+  .main { padding: 10px 28px 0; display: flex; flex-direction: column; gap: 8px; }
+  .sec { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .sec .px { font-size: 10px; color: var(--ink); letter-spacing: .6px; }
+  .sec::after { content: ""; flex: 1; height: 1px; background: var(--line); order: 1; }
+  .key { display: inline-flex; gap: 10px; font-size: 8.2px; color: var(--ink-2); order: 2; }
+  .key span { display: inline-flex; align-items: center; gap: 4px; }
+  .key b { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
   /* ---------- the road ---------- */
-  .roadwrap { position: relative; height: 146px; }
-  .road { position: absolute; left: 0; right: 0; top: 60px; height: 18px; background: var(--road); border-radius: 9px; }
-  .road::after { content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 2px;
-                 background: repeating-linear-gradient(90deg, #f2c14e 0 10px, transparent 10px 20px); }
-  .year { position: absolute; top: 63px; font-size: 7.8px; font-weight: 700; color: #cfd5de; transform: translateX(-50%); z-index: 2;
-          background: var(--road); padding: 0 4px; line-height: 12px; }
-  .pin { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 1; }
-  .pin .lbl { font-size: 8.3px; font-weight: 700; white-space: nowrap; padding: 2px 7px; border-radius: 6px; color: #fff; }
-  .pin .sub { font-size: 7.4px; color: var(--muted); white-space: nowrap; }
-  .pin .stem { width: 2px; }
-  .pin.ind .lbl, .pin.ind .stem { background: var(--blue); }
-  .pin.res .lbl, .pin.res .stem { background: var(--orange); }
-  .pin.down { flex-direction: column-reverse; }
-  .bike { position: absolute; width: 86px; z-index: 3; top: 16px; }
-  .bike-tag { position: absolute; z-index: 3; top: 82px; font-size: 7.6px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: center; transform: translateX(-50%); }
-  .bike-tag span { display: block; font-weight: 500; color: var(--muted); }
+  .roadbox { position: relative; height: 664px; margin-top: 12px; }
+  .roadbox .roadimg { position: absolute; left: 0; top: 0; width: 738px; height: 664px; }
+  .roadbox > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .era { position: absolute; font-size: 7.4px; color: #f2c14e; background: #2a2f3a; padding: 0 3px; line-height: 12px; z-index: 3; letter-spacing: .3px; }
+  .stop { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 2; }
+  .stop.below { flex-direction: column-reverse; }
+  .stop .card { position: relative; background: var(--card); border: 1.5px solid var(--c); border-radius: 9px; padding: 4px 8px 5px; text-align: center;
+                box-shadow: 0 2px 0 rgba(27,33,48,.12); }
+  .stop .t { font-size: 8.8px; font-weight: 700; color: var(--ink); line-height: 1.15; white-space: nowrap; }
+  .stop .s { font-size: 7.4px; color: var(--ink-2); line-height: 1.2; max-width: 118px; margin: 0 auto; }
+  .stop .y { font-family: "Silkscreen", monospace; font-size: 7.2px; color: var(--c); margin-bottom: 1px; }
+  .stop .stem { width: 2px; background: var(--c); }
+  .stop .img { margin-top: 4px; display: flex; gap: 4px; justify-content: center; }
+  .stop .img img.ph { height: 70px; border-radius: 7px; border: 1.5px solid var(--ink); }
+  .stop .img img.wide { width: 120px; height: 52px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--ink); }
+  .stop .img img.logo { height: 22px; }
+  .stop.b { --c: var(--blue); } .stop.r { --c: var(--orange); } .stop.h { --c: var(--purple); }
+  .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #fff; transform: translate(-50%, -50%); z-index: 3; }
+  .dot.b { background: var(--blue); } .dot.r { background: var(--orange); } .dot.h { background: var(--purple); }
+  .bike { position: absolute; width: 92px; z-index: 4; }
+  .biketag { position: absolute; transform: translateX(-50%); text-align: center; font-size: 8px; font-weight: 700; z-index: 4; }
+  .biketag span { display: block; font-weight: 500; color: var(--ink-2); font-size: 7.4px; }
+  .ahead { position: absolute; transform: translateX(-50%); font-size: 7.4px; font-weight: 700; color: #a35a12; white-space: nowrap; z-index: 4;
+           border-top: 1.5px dashed var(--purple); padding-top: 2px; }
+  .biketag em { display: block; margin-top: 3px; font-style: normal; font-weight: 700; font-size: 7.2px; color: var(--orange-ink, #a35a12);
+                border-top: 1.5px dashed var(--orange); padding-top: 2px; white-space: nowrap; }
+  .ciphers { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; }
+  .pig { display: flex; gap: 3px; justify-content: center; color: var(--purple); }
+  .pig.moshi { color: #138a36; }
+  .pig svg { width: 11px; height: 11px; }
+  .irc { margin-top: 4px; width: 132px; border: 1px solid #7a7a7a; background: #fff; text-align: left; box-shadow: 1px 1px 0 #a9a9a9; }
+  .irc .bar { display: flex; align-items: center; gap: 2px; background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-size: 5.6px; font-weight: 700; padding: 1px 3px; }
+  .irc .bar span { flex: 1; font-family: Tahoma, Verdana, sans-serif; }
+  .irc .bar i { width: 5px; height: 4px; background: #d4d0c8; border: .5px solid #404040; }
+  .irc .log { font-family: "Fixedsys", "Courier New", monospace; font-size: 5.6px; line-height: 1.35; padding: 2px 3px; color: #000; }
+  .irc .j { color: #009300; } .irc .n1 { color: #00007f; font-weight: 700; } .irc .n2 { color: #9c009c; font-weight: 700; }
+  .badge-ic { position: absolute; left: -11px; top: -11px; width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 1.5px 0 rgba(27,33,48,.25)); }
+  .corner { position: absolute; right: -22px; top: -6px; width: 34px; height: 34px; object-fit: contain; transform: rotate(8deg); filter: drop-shadow(0 2px 1px rgba(27,33,48,.25)); }
+  .token { display: inline-block; font-size: 7px; font-weight: 700; color: #fff; background: var(--purple); border-radius: 999px; padding: 0 5px; margin: 1px; }
 
-  /* ---------- bottom row ---------- */
-  .row3 { display: grid; grid-template-columns: 1.05fr 1fr 0.95fr; gap: 9px; }
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fff; height: calc(100% - 23px); }
-  .card.gh { background: #0d1117; border-color: #0d1117; color: #e6edf3; }
-  .gh .head { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; margin-bottom: 7px; }
-  .gh .head i { font-size: 13px; }
-  .repo { margin-bottom: 7px; }
-  .repo .rn { font-size: 9.4px; font-weight: 700; color: #7cb7ff; }
-  .repo .rn .meta { font-weight: 500; color: #8b949e; font-size: 7.8px; margin-left: 4px; }
-  .pr { display: flex; gap: 5px; align-items: baseline; font-size: 8.2px; color: #c9d1d9; margin-top: 2px; }
-  .merged { font-size: 6.8px; font-weight: 700; color: #fff; background: #8957e5; padding: 0 5px; border-radius: 999px; flex: none; }
-  .merged i { font-size: 6.5px; margin-right: 2px; }
+  /* ---------- bottom panels ---------- */
+  .panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 10px 10px; border-top: 4px solid var(--c); }
+  .panel.h { --c: var(--purple); --soft: var(--purple-soft); } .panel.r { --c: var(--orange); --soft: var(--orange-soft); } .panel.b { --c: var(--blue); --soft: var(--blue-soft); }
+  .panel .px { font-size: 9px; color: var(--c); margin-bottom: 6px; letter-spacing: .5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { font-size: 7.8px; padding: 1.5px 6px; border-radius: 5px; background: var(--soft); color: var(--ink); }
+  .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+  .topic { display: flex; gap: 6px; align-items: center; font-size: 8.2px; font-weight: 600; }
+  .topic img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+  .pubs { margin-top: 6px; font-size: 7.6px; color: var(--ink-2); }
+  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 6px; }
+  .ico { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 14px; color: var(--ink); }
+  .ico span { font-size: 6.4px; color: var(--muted); }
 
-  .chart-title { font-size: 10px; font-weight: 700; }
-  .chart-sub { font-size: 7.8px; color: var(--muted); margin-bottom: 4px; }
-  .bars { display: grid; grid-template-columns: 70px 1fr; row-gap: 2px; align-items: center; }
-  .bars .g { font-size: 7.9px; color: var(--ink-2); font-weight: 700; grid-column: 1 / -1; margin-top: 3px; }
-  .bars .k { font-size: 7.6px; color: var(--ink-2); }
-  .bars .track { position: relative; height: 10px; }
-  .bars .fill { position: absolute; left: 0; top: 1px; height: 8px; border-radius: 0 4px 4px 0; }
-  .bars .fill.ours { background: var(--orange); } .bars .fill.base { background: #b9c1cd; }
-  .bars .val { position: absolute; top: -1px; font-size: 7.6px; font-weight: 700; }
-  .pubs { margin-top: 7px; display: flex; gap: 4px; flex-wrap: wrap; }
-  .pub { font-size: 7.5px; padding: 1.5px 6px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-ink); font-weight: 600; }
-  .pub.pending { background: var(--soft); color: var(--ink-2); font-weight: 500; }
-
-  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 7px; }
-  .ico { aspect-ratio: 1; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-size: 15px; color: var(--ink); }
-  .ico > div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .ico span { font-size: 6.6px; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: 3px; }
-  .tag { font-size: 7.8px; padding: 1.5px 6px; border-radius: 4px; background: var(--blue-soft); color: #18487f; }
-
-  .footer { margin-top: auto; padding: 9px 28px 11px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            font-size: 8.3px; color: var(--ink-2); border-top: 1px solid var(--line); }
-  .off { display: flex; gap: 12px; align-items: center; }
-  .off span { display: inline-flex; gap: 5px; align-items: center; }
-  .off i { color: var(--orange); }
-  .marks { display: flex; gap: 8px; align-items: center; }
-  .marks img { height: 19px; }
+  .footer { margin-top: auto; padding: 8px 28px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 8.2px; color: var(--ink-2); border-top: 1px solid var(--line); }
+  .offclock { padding: 8px 28px 0; }
+  .hobbies { display: grid; grid-template-columns: repeat(10, 1fr) 3.7fr; gap: 3px; align-items: start; }
+  .hb { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+  .hb img { width: 30px; height: 30px; object-fit: contain; }
+  .hb b { font-size: 7.8px; line-height: 1.1; }
+  .anime { border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); padding: 4px 6px 5px; margin-top: -6px; }
+  .anime .px { font-size: 7px; color: var(--purple); text-align: center; margin-bottom: 3px; }
+  .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .pick { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .pick b { font-size: 7px; white-space: nowrap; }
+  .art { width: 46px; height: 46px; border-radius: 9px; background: #f1ebdf; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .art img { width: 46px; height: 46px; object-fit: contain; }
+  .nixie { width: 52px; height: 18px; margin: 6px 0; background: #141414; border-radius: 3px; border: 1px solid #000;
+           font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 700; color: #ff9a3c; letter-spacing: .5px;
+           text-shadow: 0 0 3px #ff7a00, 0 0 6px rgba(255,122,0,.6); }
+  .hb span { font-size: 6.8px; color: var(--ink-2); line-height: 1.15; }
 </style>
 </head>
 <body>
 <div class="page">
 
   <header class="hero">
-    <div class="hero-inner">
-      <img class="avatar" src="../../public/profile_new.jpg" alt="Harshit Agarwal">
-      <div>
-        <div class="name">Harshit Agarwal</div>
-        <div class="role">Full-Stack Architect<span class="sep">/</span>AI Researcher<span class="sep">/</span>Computational Neuroscience</div>
-        <div class="tagline">I build products end to end: the app, the backend and the cloud underneath. On the side, I teach models to read brain signals.</div>
-        <div class="contacts">
-          <a class="chip" href="https://www.aharshit123456.space"><i class="fa-solid fa-globe"></i>aharshit123456.space</a>
-          <a class="chip" href="mailto:aharshit123456@gmail.com"><i class="fa-solid fa-envelope"></i>aharshit123456@gmail.com</a>
-          <a class="chip" href="https://github.com/aharshit123456"><i class="fa-brands fa-github"></i>aharshit123456</a>
-          <a class="chip" href="https://www.linkedin.com/in/aharshit123456/"><i class="fa-brands fa-linkedin"></i>aharshit123456</a>
-          <a class="chip" href="https://www.aharshit123456.space/blog"><i class="fa-solid fa-pen-nib"></i>blog</a>
-          <span class="chip"><i class="fa-solid fa-location-dot"></i>Bengaluru</span>
-        </div>
-      </div>
+    <img class="vitruvian" src="img/print/vitruvian.png" alt="">
+    <img class="avatar" src="img/print/portrait.png" alt="Harshit Agarwal, pixel portrait">
+    <div class="who">
+      <div class="name">Harshit Agarwal</div>
+      <div class="role">Full-Stack Architect<i>/</i>AI Researcher<i>/</i>Computational Neuroscience</div>
+      <div class="term mono"><span class="p">$</span> whoami<br><span class="c">#</span> a kid who learned he could make dumb machines do stuff by commanding them, and never stopped. Since 2014.<br><span class="c">#</span> polymath in training: code, brains, medicine. Da Vinci fan.</div>
+    </div>
+    <div class="contacts">
+      <a href="https://www.aharshit123456.space"><i class="fa-solid fa-globe"></i>aharshit123456.space</a>
+      <a href="mailto:aharshit123456@gmail.com"><i class="fa-solid fa-envelope"></i>aharshit123456@gmail.com</a>
+      <a href="https://github.com/aharshit123456"><i class="fa-brands fa-github"></i>github.com/aharshit123456</a>
+      <a href="https://www.linkedin.com/in/aharshit123456/"><i class="fa-brands fa-linkedin"></i>in/aharshit123456</a>
+      <span><i class="fa-solid fa-location-dot"></i>Bengaluru, India</span>
     </div>
   </header>
 
-  <main class="body">
-
+  <main class="main">
     <section>
-      <h2>Things I've built <span class="hint">and the hard part of each</span></h2>
-      <div class="wall">
-
-        <div class="tile">
-          <div class="shot bg-teal">
-            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span>
-            <img class="phone tilt-l" src="../../public/assets/famcare/case-studies/voice-live.webp" alt="">
-            <img class="phone tilt-r" src="img/famcare-home-night.png" alt="">
-          </div>
-          <div class="cap"><div class="t">A voice agent that only drafts</div>
-            <div class="d">Parents talk for three minutes and an LLM fills in the care profile. Nothing saves until they confirm.</div>
-            <span class="hard">LiveKit · ordered drafts · evals</span></div>
-        </div>
-
-        <div class="tile">
-          <div class="shot"><img class="cover" src="../../public/assets/shoppin/archive/vibe-search.webp" alt="">
-            <span class="badge"><img src="../../public/assets/shoppin/strawberry.webp" alt="">shoppin'</span></div>
-          <div class="cap"><div class="t">Search by vibe, then try it on</div>
-            <div class="d">Type "old money aesthetics", get the outfits. Visual search and diffusion try-on over millions of products.</div>
-            <span class="hard">CLIP / DINOv2 · YOLO · scrapers</span></div>
-        </div>
-
-        <div class="tile">
-          <div class="shot bg-pixel">
-            <span class="badge">Kurukuru · CosQ</span>
-            <img class="phone tilt-l" src="../../public/assets/cosq/screens/kk-plan-ride.webp" alt="">
-            <img class="phone" src="../../public/assets/cosq/screens/kk-trip-complete.webp" alt="">
-            <img class="phone tilt-r" src="../../public/assets/cosq/screens/kk-quest-book-cover.webp" alt="">
-          </div>
-          <div class="cap"><div class="t">A ride-sharing game for campus</div>
-            <div class="d">Share rides, earn coins, unfog the map as you explore. One Go binary runs all of it.</div>
-            <span class="hard">compare-and-set trips · PostGIS</span></div>
-        </div>
-
-        <div class="tile">
-          <div class="shot"><img class="cover" style="object-position: top" src="../../public/assets/famcare/case-studies/gold-diff.webp" alt="">
-            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span></div>
-          <div class="cap"><div class="t">Every screen, checked on every PR</div>
-            <div class="d">CI renders each app screen and diffs it against the last good image, with the clock frozen.</div>
-            <span class="hard">golden tests · LD_PRELOAD clock shim</span></div>
-        </div>
-
-        <div class="tile">
-          <div class="shot"><img class="cover" src="../../public/assets/niser/orb-slam3/orb-matching-demo.webp" alt="">
-            <span class="badge">SMLab · NISER</span></div>
-          <div class="cap"><div class="t">Phones on a drone</div>
-            <div class="d">Synced iPhones flown with a Raspberry Pi, streaming LiDAR, IMU and GPS over a socket protocol I wrote.</div>
-            <span class="hard res">sensor fusion · SLAM · ROS 2</span></div>
-        </div>
-
-        <div class="tile">
-          <div class="shot bg-arch">
-            <span class="badge"><img src="../../public/assets/famcare/famcare-icon.webp" alt="">FamCARE</span>
-            <svg viewBox="0 0 240 132" font-family="Avenir Next, Helvetica Neue, Arial" font-size="7">
-              <defs><marker id="a" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa4b2"/></marker></defs>
-              <g fill="#e8f0fa" stroke="#bcd0ea"><rect x="0" y="6" width="56" height="16" rx="4"/><rect x="61" y="6" width="56" height="16" rx="4"/><rect x="122" y="6" width="56" height="16" rx="4"/><rect x="183" y="6" width="57" height="16" rx="4"/></g>
-              <g fill="#18487f" text-anchor="middle" font-weight="600"><text x="28" y="16.5">Flutter app</text><text x="89" y="16.5">Caregiver app</text><text x="150" y="16.5">Admin</text><text x="211" y="16.5">Live tracking</text></g>
-              <g stroke="#9aa4b2" marker-end="url(#a)"><line x1="28" y1="23" x2="95" y2="36"/><line x1="89" y1="23" x2="112" y2="36"/><line x1="150" y1="23" x2="128" y2="36"/><line x1="211" y1="23" x2="145" y2="36"/></g>
-              <rect x="20" y="38" width="200" height="36" rx="6" fill="#161a21"/>
-              <text x="120" y="49" fill="#9cc3f0" font-weight="700" text-anchor="middle">one image · four roles on ECS</text>
-              <g font-weight="600" font-size="6.8" text-anchor="middle">
-                <rect x="28" y="54" width="42" height="14" rx="3" fill="#1f5fa8"/><text x="49" y="63.5" fill="#fff">API</text>
-                <rect x="75" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="96" y="63.5" fill="#fff">Scheduler</text>
-                <rect x="122" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="143" y="63.5" fill="#fff">Monitor</text>
-                <rect x="169" y="54" width="42" height="14" rx="3" fill="#2b3442"/><text x="190" y="63.5" fill="#fff">Migrate</text>
-              </g>
-              <g stroke="#9aa4b2" marker-end="url(#a)"><line x1="80" y1="75" x2="62" y2="86"/><line x1="160" y1="75" x2="178" y2="86"/></g>
-              <rect x="20" y="88" width="96" height="16" rx="4" fill="#fff" stroke="#bcd0ea"/><text x="68" y="98.5" text-anchor="middle" font-weight="700">Postgres · row locks</text>
-              <rect x="124" y="88" width="96" height="16" rx="4" fill="#fff" stroke="#bcd0ea"/><text x="172" y="98.5" text-anchor="middle" font-weight="700">Redis · pub/sub</text>
-              <rect x="0" y="112" width="240" height="15" rx="4" fill="#fcefe1" stroke="#f0cfa6"/><text x="120" y="122" text-anchor="middle" fill="#a35a12" font-weight="700">everything in Terraform</text>
-            </svg>
-          </div>
-          <div class="cap"><div class="t">One backend, four apps</div>
-            <div class="d">I designed the platform, run it in production, and write the postmortems when it breaks.</div>
-            <span class="hard">FastAPI · Postgres · AWS · Terraform</span></div>
-        </div>
-
-      </div>
+      <div class="sec"><span class="px">THE ROAD SO FAR</span>
+        <span class="key"><span><b style="background:var(--purple)"></b>hacker roots</span><span><b style="background:var(--blue)"></b>building</span><span><b style="background:var(--orange)"></b>research</span></span></div>
+      <div class="roadbox" id="road"></div>
     </section>
 
-    <section>
-      <h2>The road so far <span class="hint"><b style="color:var(--blue)">■</b> building &nbsp; <b style="color:var(--orange)">■</b> research</span></h2>
-      <div class="roadwrap" id="road"></div>
-    </section>
-
-    <section class="row3">
-      <div>
-        <h2>Open source</h2>
-        <div class="card gh">
-          <div class="head"><i class="fa-brands fa-github"></i>merged upstream</div>
-          <div class="repo"><div class="rn">maximhq/bifrost<span class="meta">Go · LLM gateway · 10k ★</span></div>
-            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#8528</span>aliases now respect budgets and rate limits</div>
-            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#8492</span>prices stop drifting between syncs</div></div>
-          <div class="repo"><div class="rn">bitchat-android<span class="meta">Kotlin · mesh chat · 8k ★</span></div>
-            <div class="pr"><span class="merged"><i class="fa-solid fa-code-merge"></i>#743</span>verify Schnorr signatures on Nostr events</div></div>
-          <div class="repo" style="margin-bottom:0"><div class="rn">gaitSetPy<span class="meta">Python · maintainer</span></div>
-            <div class="pr">gait-analysis library, shipped on conda-forge</div></div>
+    <section class="panels">
+      <div class="panel h">
+        <div class="px">HACKER ROOTS</div>
+        <div class="chips">
+          <span class="chip">Kali Linux</span><span class="chip">Metasploit</span><span class="chip">Maltego-style OSINT</span>
+          <span class="chip">picoCTF</span><span class="chip">binary exploitation</span><span class="chip">reverse engineering</span>
+          <span class="chip">an OS in Assembly</span><span class="chip">xv6-riscv</span><span class="chip">crypto in C</span>
+          <span class="chip">network programming</span><span class="chip">hardware prodding</span>
         </div>
       </div>
-      <div>
-        <h2>Research</h2>
-        <div class="card">
-          <div class="chart-title">Foundation Brain</div>
-          <div class="chart-sub">One frozen model for EEG + fNIRS, no task-specific training.</div>
-          <div class="bars" id="fb"></div>
-          <div class="pubs"><span class="pub">Springer · FACEIT 2026</span><span class="pub">AIP Conf. Proc.</span><span class="pub">ICCCN</span><span class="pub pending">INDICON · submitted</span></div>
+      <div class="panel r">
+        <div class="px">RESEARCH</div>
+        <div class="topics">
+          <div class="topic"><img src="img/print/icons_eeg.png" alt="">Brain foundation models</div>
+          <div class="topic"><img src="img/print/icons_gait.png" alt="">Parkinson's gait</div>
+          <div class="topic"><img src="img/print/icons_dna.png" alt="">Alzheimer's peptides</div>
+          <div class="topic"><img src="img/print/icons_quantum.png" alt="">Quantum oracles</div>
+          <div class="topic"><img src="img/print/icons_hacker.png" alt="">ML for security</div>
+          <div class="topic"><img src="img/print/icons_eeg.png" alt="">EEG experiments</div>
         </div>
+        <div class="pubs">Published in Springer (FACEIT 2026) and AIP Conf. Proc. (2026); accepted at ICCCN.</div>
       </div>
-      <div>
-        <h2>Toolbox</h2>
-        <div class="card">
-          <div class="icons">
-            <div class="ico"><div><i class="fa-brands fa-python"></i><span>Python</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-golang"></i><span>Go</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-js"></i><span>TS</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-swift"></i><span>Swift</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-aws"></i><span>AWS</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-docker"></i><span>Docker</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-react"></i><span>React</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-android"></i><span>Android</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-apple"></i><span>iOS</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-linux"></i><span>Linux</span></div></div>
-            <div class="ico"><div><i class="fa-brands fa-git-alt"></i><span>Git</span></div></div>
-            <div class="ico"><div><i class="fa-solid fa-brain"></i><span>PyTorch</span></div></div>
-          </div>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Postgres / PostGIS</span><span class="tag">Redis</span><span class="tag">Flutter</span><span class="tag">Next.js</span><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">LiveKit</span><span class="tag">LLM agents</span></div>
+      <div class="panel b">
+        <div class="px">TOOLBOX</div>
+        <div class="icons">
+          <div class="ico"><i class="fa-brands fa-python"></i><span>Python</span></div>
+          <div class="ico"><i class="fa-brands fa-golang"></i><span>Go</span></div>
+          <div class="ico"><i class="fa-brands fa-js"></i><span>TS</span></div>
+          <div class="ico"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+          <div class="ico"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+          <div class="ico"><i class="fa-brands fa-linux"></i><span>Linux</span></div>
         </div>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Postgres</span><span class="chip">Redis</span><span class="chip">Flutter</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">PyTorch</span><span class="chip">LLM agents</span></div>
       </div>
     </section>
   </main>
 
+  <section class="offclock">
+    <div class="sec"><span class="px">OFF THE CLOCK</span></div>
+    <div class="hobbies">
+      <div class="hb"><img src="img/print/hobbies_helmet.png" alt=""><b>Rides</b><span>on Caduceus, my SP160</span></div>
+      <div class="hb"><img src="img/print/hobbies_guitar.png" alt=""><b>Guitar</b><span>school band 528hz</span></div>
+      <div class="hb"><img src="img/print/hobbies_film.png" alt=""><b>Short films</b><span>VFX &amp; editing</span></div>
+      <div class="hb"><img src="img/print/hobbies_sketch.png" alt=""><b>Art</b><span>inking, Krita</span></div>
+      <div class="hb"><img src="img/print/hobbies_books.png" alt=""><b>Philosophy</b><span>Dostoevsky, Camus</span></div>
+      <div class="hb"><img src="img/print/hobbies_physics.png" alt=""><b>Physics</b><span>Susskind's minimum</span></div>
+      <div class="hb"><img src="img/print/hobbies_volleyball.png" alt=""><b>Volleyball</b><span>libero</span></div>
+      <div class="hb"><img src="img/print/hobbies_swim.png" alt=""><b>Triathlon prep</b><span>swim, run, cycle</span></div>
+      <div class="hb"><img src="img/print/hobbies_glove.png" alt=""><b>Kickboxing</b><span>&amp; wushu</span></div>
+      <div class="hb"><img src="img/print/hobbies_biryani.png" alt=""><b>Cooking</b><span>dum biryani</span></div>
+      <div class="anime">
+        <div class="px">ANIME TOP PICKS</div>
+        <div class="picks">
+          <div class="pick"><div class="art"><img src="img/print/hinata.png" alt=""></div><b>Haikyuu!!</b></div>
+          <div class="pick"><div class="art"><img src="img/print/soma.png" alt=""></div><b>Food Wars!</b></div>
+          <div class="pick"><div class="art"><img src="img/print/okabe.png" alt=""></div><b>Steins;Gate</b></div>
+          <div class="pick"><div class="art"><img src="img/print/ippo.png" alt=""></div><b>Hajime no Ippo</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-    <div class="off">
-      <span><i class="fa-solid fa-motorcycle"></i>rides on Caduceus, my SP160</span>
-      <span><i class="fa-solid fa-hand-fist"></i>kickboxing</span>
-      <span><i class="fa-solid fa-gamepad"></i>pixel games</span>
-      <span><i class="fa-solid fa-graduation-cap"></i>B.Tech CSE, KIIT · CGPA 8.9 · 2027</span>
-    </div>
-    <div class="marks">
-      <img src="../../public/assets/cosq/cosq-kurukuru-marks.webp" alt="CosQ and Kurukuru">
-      <img src="../../public/assets/niser/niser-iiserb-marks.webp" alt="NISER and IISER Bhopal">
-    </div>
+    <span>B.Tech CSE, KIIT · CGPA 8.9 · 2027</span>
+    <span>Pixel art made for this page · anime portraits are fan art</span>
   </footer>
 </div>
 
 <script>
-  // ---- the road: Jan 2023 .. "now" (Nov 2026); the bike rides at the right end ----
-  const T0 = 2023, NOW = 2026 + 10.5 / 12;
-  const m = (y, mo) => y + (mo - 1) / 12;
-  const road = document.getElementById('road');
-  const BIKE = 86, W = road.clientWidth - BIKE + 10;   // the timeline ends where the bike stands
-  const px = (t) => 12 + ((t - T0) / (NOW - T0)) * (W - 24);
-  let h = '<div class="road"></div>';
-  for (let y = T0; y <= 2026; y++) h += `<div class="year" style="left:${px(y + 0.5)}px">${y}</div>`;
-  // tier: how far the label sits from the road, so close neighbours don't collide
-  const pins = [
-    { k: 'ind', d: 'up',   t: m(2024,1),  name: 'CosQ',       sub: 'side projects',    tier: 0 },
-    { k: 'res', d: 'up',   t: m(2024,6),  name: 'IISER',      sub: 'quantum',          tier: 0 },
-    { k: 'ind', d: 'up',   t: m(2024,12), name: "shoppin'",   sub: 'founding ML eng',  tier: 1 },
-    { k: 'ind', d: 'up',   t: m(2026,2),  name: 'FamCARE',    sub: 'architect & lead', tier: 1 },
-    { k: 'ind', d: 'up',   t: m(2026,7),  name: 'fulcrum.',   sub: 'co-founder',       tier: 0 },
-    { k: 'res', d: 'down', t: m(2023,3),  name: 'EEG Lab',    sub: 'KIIT',             tier: 0 },
-    { k: 'res', d: 'down', t: m(2024,5),  name: 'NISER',      sub: 'drone rig',        tier: 0 },
-    { k: 'res', d: 'down', t: m(2025,1),  name: 'Alohomora',  sub: 'research lead',    tier: 0 },
-    { k: 'ind', d: 'down', t: m(2026,1),  name: 'endorphind', sub: 'part-time',        tier: 0 },
-  ];
-  for (const p of pins) {
-    const stem = p.tier ? 34 : 8;
-    if (p.d === 'up') {
-      h += `<div class="pin up ${p.k}" style="left:${px(p.t)}px; top:${60 - stem - 27}px"><span class="sub">${p.sub}</span><span class="lbl">${p.name}</span><span class="stem" style="height:${stem}px"></span></div>`;
-    } else {
-      h += `<div class="pin down ${p.k}" style="left:${px(p.t)}px; top:78px"><span class="sub">${p.sub}</span><span class="lbl">${p.name}</span><span class="stem" style="height:${stem}px"></span></div>`;
-    }
-  }
-  const bikeX = road.clientWidth - BIKE;
-  h += `<img class="bike" style="left:${bikeX}px" src="../../public/assets/rides/sp160.png" alt="Pixel-art Honda SP160, Caduceus">`;
-  h += `<div class="bike-tag" style="left:${bikeX + BIKE / 2}px">Caduceus<span>my SP160 · now</span></div>`;
-  road.innerHTML = h;
+  // ---------- the winding road: three lanes joined by U-turns ----------
+  const box = document.getElementById('road');
+  const W = box.clientWidth;
+  const H = 664, L = 40, R = W - 40, Y = [96, 300, 504], RAD = (Y[1] - Y[0]) / 2;
+  const END = R - 70;   // the last lane stops early so Caduceus can stand at the end
+  const d = `M 0 ${Y[0]} H ${R} A ${RAD} ${RAD} 0 0 1 ${R} ${Y[1]} H ${L} A ${RAD} ${RAD} 0 0 0 ${L} ${Y[2]} H ${END}`;
+  // the road itself is one image, composed from the sprite sheet by documents/visual/compose_road.py
+  let h = '<img class="roadimg" src="img/print/road.png" alt="">';
 
-  // ---- Foundation Brain bars (single 0..0.7 scale, direct labels) ----
-  const MAX = 0.7;
-  const groups = [
-    { g: 'Word generation', rows: [['Ours, frozen', 0.630, 'ours'], ['Supervised', 0.673, 'base']] },
-    { g: 'Unseen task, zero-shot', rows: [['Ours, frozen', 0.381, 'ours'], ['Chance', 0.333, 'base']] },
-  ];
-  let b = '';
-  for (const grp of groups) {
-    b += `<div class="g">${grp.g}</div>`;
-    for (const [k, v, cls] of grp.rows) {
-      const w = (v / MAX) * 84;
-      b += `<div class="k">${k}</div><div class="track"><div class="fill ${cls}" style="width:${w}%"></div><span class="val" style="left:calc(${w}% + 3px)">${v.toFixed(2)}</span></div>`;
-    }
+  // ---------- pigpen cipher (tic-tac-toe grid for A-R, X for S-Z; the second half of each gets a dot) ----------
+  function pigpen(word) {
+    const G = { T: 'M0 0H10', B: 'M0 10H10', L: 'M0 0V10', R: 'M10 0V10' };
+    const grid = ['RB', 'LRB', 'LB', 'TRB', 'TRBL', 'TLB', 'TR', 'TLR', 'TL'];         // A..I by cell
+    const X = { top: ['M0 0L5 10L10 0', [5, 3.2]], left: ['M0 0L10 5L0 10', [3.2, 5]],
+                right: ['M10 0L0 5L10 10', [6.8, 5]], bottom: ['M0 10L5 0L10 10', [5, 6.8]] };
+    const xs = ['top', 'left', 'right', 'bottom'];                                    // S T U V, then W X Y Z
+    return [...word.toUpperCase()].map(ch => {
+      const i = ch.charCodeAt(0) - 65; let d, dot = null;
+      if (i < 18) { d = [...grid[i % 9]].map(k => G[k]).join(' '); if (i >= 9) dot = [5, 5]; }
+      else { const [path, at] = X[xs[(i - 18) % 4]]; d = path; if (i >= 22) dot = at; }
+      return `<svg viewBox="-1.5 -1.5 13 13"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>${dot ? `<circle cx="${dot[0]}" cy="${dot[1]}" r="1.3" fill="currentColor"/>` : ''}</svg>`;
+    }).join('');
   }
-  document.getElementById('fb').innerHTML = b;
 
-  // Fail loudly in the build if anything spills past the page.
-  const pg = document.querySelector('.page'), main = document.querySelector('.body');
-  if (main.scrollHeight > main.clientHeight + 1 || pg.scrollHeight > pg.clientHeight + 1) document.title = 'OVERFLOW';
+  // ---------- Moshi Monsters secret code, traced from the 2011 code chart (only the letters needed for HARSHIT) ----------
+  function moshi(word) {
+    const S = (d, extra = '') => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>${extra}`;
+    const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="1.25" fill="currentColor"/>`;
+    const G = {
+      A: S('M5 0V10') + `<circle cx="5" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>`,
+      H: S('M1 1.5H9M1 5H9M1 8.5H9'),
+      I: S('M0.5 5H7.5M9 0.5V9.5') + dot(4.5, 2) + dot(4.5, 8),
+      R: S('M3.5 1.5H8.5V9.5M3.5 1.5V7Q3.5 9.5 0.8 9.5'),
+      S: S('M1 0.8L3.2 1.6L6 9.5M5.2 6.8L8.8 4.6V9.5H6'),
+      T: S('M0.8 0.8Q2.5 3.6 5 3.6Q7.5 3.6 9.2 0.8') + `<circle cx="5" cy="6.6" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>`,
+    };
+    return [...word.toUpperCase()].map(ch => `<svg viewBox="-1.5 -1.5 13 13">${G[ch] || ''}</svg>`).join('');
+  }
+
+  // [lane, position along the lane in travel direction (0..1), side, category, year, title, subtitle, extra html]
+  const S = [
+    [0, .03, 'up',   'h', '2013–14',   'Spy phase',          'Moshi Monsters codes, pigpen cipher, wikiHow',
+       `<div class="ciphers"><div class="pig" title="HARSHIT in pigpen cipher">${pigpen('HARSHIT')}</div><div class="pig moshi" title="HARSHIT in Moshi Monsters code">${moshi('HARSHIT')}</div></div>`],
+    [0, .16, 'down', 'b', '5th grade', 'Tel Industries',     'a QBasic ERP to troll my friend Patel'],
+    [0, .29, 'up',   'h', '2014',      'mIRC & telnet',      'chat rooms and telnet sessions',
+       '<div class="irc"><div class="bar"><span>#coders</span><i></i><i></i><i></i></div><div class="log"><div class="j">* aharshit has joined #coders</div><div><b class="n1">&lt;aharshit&gt;</b> hi! anyone know qbasic?</div><div><b class="n2">&lt;op&gt;</b> lol. read the faq</div></div></div><img class="corner" src="img/print/space-pinball.png" alt="" onerror="this.remove()">'],
+    [0, .41, 'down', 'r', '',          'Khan Academy phase', 'way too much maths & science'],
+    [0, .57, 'up',   'b', '~2015',     'Java + NetBeans',    'a seating planner burnt to CD for my class teacher, and a GUI calculator'],
+    [0, .66, 'down', 'h', '2016–18',   'Kali + Metasploit',  'the anonymous phase'],
+    [0, .84, 'up',   'b', '2017',      'GitHub account',     'commanding dumb machines'],
+    [0, .91, 'down', 'b', '2019–20',   'First public apps',  'Java & TypeScript'],
+
+    [1, .02, 'up',   'h', '2021–22',  'picoCTF',            'and the CTFs after it'],
+    [1, .02, 'down', 'r', '2020–22',  'CBSE + NIOS',        'PCM, bio, CS, psych & econ'],
+    [1, .23, 'up',   'r', '2022–23',  'NEET drop year',     'a year chasing medicine'],
+    [1, .27, 'down', 'r', '2023',     'EEG Lab, KIIT',      'Emotiv datasets, PsychoPy'],
+    [1, .45, 'up',   'b', '2024',     'CosQ',               'Kurukuru & friends',
+       '<div class="img"><img class="logo" src="img/print/pub_assets_cosq_cosq-kurukuru-marks.png" alt=""></div>'],
+    [1, .52, 'down', 'r', '2024',     'NISER drone rig',    'iPhones on a drone, my own socket protocol',
+       '<div class="img"><img class="wide" src="img/print/pub_assets_niser_orb-slam3_orb-matching-demo.png" alt=""></div>'],
+    [1, .67, 'up',   'h', '2024',     'Pentathon',          'national finalist'],
+    [1, .84, 'down', 'b', 'Dec 2024', "shoppin'",           'founding ML engineer · vibe search',
+       `<div class="img"><img class="logo" style="height:18px" src="img/print/pub_assets_shoppin_shoppin-logo.png" alt="shoppin'"></div>`],
+
+    [2, .05, 'up',   'r', '2025',     'Alohomora Labs',     'research lead · gaitSetPy'],
+    [2, .18, 'down', 'r', '2025',     'Foundation Brain',   'EEG + fNIRS pretraining'],
+    [2, .40, 'up',   'b', 'Jan 2026', 'endorphind',         'generative video · part-time'],
+    [2, .50, 'down', 'b', 'Feb 2026', 'FamCARE',            'lead full-stack architect · one backend, four apps · LLM voice agent',
+       '<div class="img"><img class="logo" style="height:34px; border-radius:7px" src="img/print/pub_assets_famcare_famcare-icon.png" alt="FamCARE"></div>'],
+    [2, .70, 'up',   'b', 'Jul 2026', 'fulcrum.',           'co-founder'],
+    [2, .82, 'down', 'h', '2026',     'Open source',        '<span class="token">bifrost #8528</span><span class="token">#8492</span><span class="token">bitchat #743</span>'],
+  ];
+  const g = (f) => 0.1 + f * 0.88;
+  const lx = (lane, f) => lane === 1 ? R - g(f) * (R - L) : (lane === 0 ? L + g(f) * (R - L) : L + g(f) * (END - L));
+  const era = (x, y, t, bg, fg) => `<div class="era px" style="left:${x}px; top:${y - 6}px; background:${bg}; color:${fg}">${t}</div>`;
+  h += era(lx(0, .16) + 16, Y[0], '2013–20', '#9a7650', '#fff4dc') + era(R - 52, Y[1], '2021–24', '#3a3f4a', '#e9c46a') + era(L + 6, Y[2], '2025–now', '#20242d', '#f2c14e');
+  const ICON = { 'Spy phase': 'icons/spy', 'Tel Industries': 'icons/crt', 'mIRC & telnet': 'icons/irc', 'Khan Academy phase': 'hobbies/physics',
+    'Java + NetBeans': 'icons/coffee', 'Kali + Metasploit': 'icons/hacker', 'GitHub account': 'icons/git', 'picoCTF': 'icons/ctf',
+    'CBSE + NIOS': 'hobbies/books', 'NEET drop year': 'icons/neet', 'EEG Lab, KIIT': 'icons/eeg', 'NISER drone rig': 'icons/drone',
+    'Pentathon': 'icons/hacker', 'Alohomora Labs': 'icons/gait', 'Foundation Brain': 'icons/eeg', 'fulcrum.': 'icons/rocket', 'Open source': 'icons/gateway' };
+  for (const [lane, f, side, c, yr, t, sub, extra = ''] of S) {
+    const x = lx(lane, f), y = Y[lane];
+    const badge = ICON[t] ? `<img class="badge-ic" src="img/print/${ICON[t].replace('/', '_')}.png" alt="">` : '';
+    const card = `<div class="card">${badge}${yr ? `<div class="y">${yr}</div>` : ''}<div class="t">${t}</div><div class="s">${sub}</div>${extra}</div>`;
+    if (side === 'up') h += `<div class="stop ${c}" style="left:${x}px; bottom:${H - y + 9}px">${card}<div class="stem" style="height:14px"></div></div>`;
+    else h += `<div class="stop below ${c}" style="left:${x}px; top:${y + 9}px">${card}<div class="stem" style="height:14px"></div></div>`;
+    h += `<div class="dot ${c}" style="left:${x}px; top:${y}px"></div>`;
+  }
+  h += `<img class="bike" style="left:${END - 12}px; top:${Y[2] - 60}px" src="img/print/pub_assets_rides_sp160.png" alt="Pixel-art Honda SP160, Caduceus">`;
+  h += `<div class="biketag" style="left:${END + 34}px; top:${Y[2] - 86}px">Caduceus<span>my SP160 · now</span></div>`;
+  h += `<div class="ahead" style="left:680px; top:${H - 22}px">road ahead: medicine &amp; surgery</div>`;
+  box.innerHTML = h;
+
+  // ---------- hand-made pixel icons (generic objects, not official artwork) ----------
+  function pixel(rows, pal) {
+    const h = rows.length, w = rows[0].length;
+    let r = `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">`;
+    rows.forEach((row, y) => [...row].forEach((c, x) => { if (pal[c]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>`; }));
+    return r + '</svg>';
+  }
+  const pg = document.querySelector('.page');
+  if (pg.scrollHeight > pg.clientHeight + 1) document.title = 'OVERFLOW';
 </script>
 </body>
 </html>
