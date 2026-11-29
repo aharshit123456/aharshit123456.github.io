@@ -1,0 +1,92 @@
+% Harshit Agarwal: one-page academic resume (served as /resume-academic.pdf).
+% The full academic CV is cv.tex. Build: documents/build.sh
+\input{resume-style}
+\hypersetup{pdftitle={Harshit Agarwal - Academic Resume}, pdfsubject={AI Researcher | Computational Neuroscience},
+  pdfkeywords={Harshit Agarwal, aharshit123456, AI researcher, computational neuroscience, EEG, fNIRS, gait analysis}}
+
+\begin{document}
+\small
+
+% ---------- header ----------
+\begin{center}
+  {\headingfont\fontsize{24}{26}\selectfont Harshit Agarwal}\\[3pt]
+  {\color{accent}\fontsize{10.5}{12}\selectfont AI Researcher\,\,|\,\,Computational Neuroscience}\\[5pt]
+  {\footnotesize\color{muted}
+  {\color{accent}\faEnvelope}\,\href{mailto:aharshit123456@gmail.com}{aharshit123456@gmail.com}\quad
+  {\color{accent}\faGlobe}\,\href{https://www.aharshit123456.space}{aharshit123456.space}\quad
+  {\color{accent}\faGraduationCap}\,\href{https://scholar.google.com/citations?user=VSiAoGoAAAAJ&hl=en}{Google Scholar}\quad
+  {\color{accent}\faOrcid}\,\href{https://orcid.org/0009-0000-2173-1740}{0009-0000-2173-1740}\quad
+  {\color{accent}\faGithub}\,\href{https://github.com/aharshit123456}{aharshit123456}}
+\end{center}
+\vspace{-3pt}
+
+\section{Research Interests}
+Computational neuroscience and biosignal modelling (EEG, fNIRS, wearable gait sensors); task-agnostic foundation models for neural data; deep learning for neurodegenerative disease and rehabilitation; quantum computation.
+
+% ---------- education ----------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+  {\bfseries KIIT, Bhubaneswar}\,\,{\color{muted}|}\,\,{\color{accent}B.Tech, Computer Science \& Engineering} & {\small\color{muted}CGPA 8.9/10\,\,·\,\,Expected May 2027}
+\end{tabularx}
+
+% ---------- research ----------
+\section{Research Experience}
+
+\role{Alohomora Labs}{Research Lead}{Remote}{Jan 2025 -- Present}
+\begin{itemize}
+  \item Lead \textbf{gaitSetPy}, an open-source Python library for human gait analysis (10k+ samples, 50+ preprocessing functions, 40\% faster processing), published on \textbf{conda-forge}; 97\% accuracy on Daphnet Freezing-of-Gait with RF/CNN/LSTM ensembles.
+  \item With Dr.\ Jayeeta Chakraborty, model wearable sensor streams with spatial-temporal graph networks (GCN/LSTM) to classify and forecast freezing-of-gait in Parkinson's disease.
+\end{itemize}
+
+\role{Independent research}{with Dr.\ Jayeeta Chakraborty}{Remote}{2025 -- Present}
+\begin{itemize}
+  \item \textbf{Foundation Brain}: CLIP-style contrastive pretraining for task-agnostic EEG+fNIRS representations. The frozen backbone reaches \textbf{0.630} on word generation (supervised 0.673) and transfers zero-shot to unseen working memory (\textbf{0.381} vs 0.333 chance).
+  \item Sole-authored \textit{in silico} pipeline for multi-target A$\beta$42/TfR1 peptide design with stereochemical stabilisation and BBB-shuttle fusion (AutoDock Vina, Boltz-2, AlphaFold 3).
+\end{itemize}
+
+\role{SMLab, NISER}{Research Intern · Dr.\ Subhankar Mishra}{Jatni, Odisha}{May 2024 -- Nov 2024}
+\begin{itemize}
+  \item Sensor fusion and perception for an autonomous two-wheeler: ROS 2 web console for 25+ sensors at 0.2\,ms latency, iPhone LiDAR/IMU/GPS rig at 180\,Hz, and SLAM experiments with Kalman filters, NeRFs and Gaussian splatting; gave a talk on ORB-SLAM3.
+\end{itemize}
+
+\role{QuCIS Lab, IISER Bhopal}{Research workshop · Dr.\ Ankur Raina}{Bhopal}{Jun -- Jul 2024}
+\begin{itemize}
+  \item Derived and cross-verified oracle eigenstates for the generalised Deutsch unitary via explicit tensor-product computation; NPTEL hands-on quantum programming (PennyLane, Cirq, Amazon Braket).
+\end{itemize}
+
+\role{EEG Sensing Lab, KIIT}{Research Assistant · Dr.\ S.~K.~Sabut}{Bhubaneswar}{2023 -- 2024}
+\begin{itemize}
+  \item Extracted working-memory features from Emotiv EEG recordings for cognitive-load classification.
+\end{itemize}
+
+% ---------- publications ----------
+\section{Publications}
+\begin{itemize}
+  \item S.~Chakraborty, D.~Johri, \textbf{H.~Agarwal}, J.~Chakraborty, A.~Behura. \textit{A Hybrid Dual-Head Transformer-Based LSTM Framework for Physiotherapy Exercise Recognition Using Kinect Sensors.} FACEIT 2026, Springer LAIS vol.~63. \href{https://doi.org/10.1007/978-3-032-29501-9_42}{\color{accent}[DOI]}
+  \item P.~Kumar, \textbf{H.~Agarwal}, V.~Sharma, I.~Husain, P.~Hewage, C.~Iwendi. \textit{Rewiring Transformers for Exploit Likelihood Prediction of Cyber Vulnerabilities.} AIP Conf.\ Proc.\ 3410, 070002 (2026). \href{https://doi.org/10.1063/5.0329199}{\color{accent}[DOI]}
+  \item P.~Kumar, \textbf{H.~Agarwal}, S.~Singh, T.~P.~Singh. \textit{AI-Based Intrusion Detection System (IDFSWSN-DRL) for Wireless Sensor Networks.} ICCCN, accepted.
+  \item \textit{Foundation Brain: Task-Agnostic Contrastive Pretraining for EEG and fNIRS.} Submitted to IEEE INDICON 2026.
+  \item J.~Chakraborty, \textbf{H.~Agarwal}. \textit{Detecting Freezing of Gait and Imbalances in Parkinson's Disease Patients.} Under revision.
+\end{itemize}
+
+% ---------- industry ----------
+\section{Industry}
+\begin{itemize}
+  \item \textbf{FamCARE}\,\,{\color{muted}|}\,\,{\color{accent}Lead Full-Stack Architect \& Engineering Lead}\,\,{\color{muted}· Feb 2026 -- Present.} FastAPI + PostgreSQL platform (1,400+ API routes), CP-SAT roster optimiser, LLM voice agent, AWS in Terraform.
+  \item \textbf{shoppin'}\,\,{\color{muted}|}\,\,{\color{accent}Founding ML Engineer}\,\,{\color{muted}· Dec 2024 -- Nov 2025.} Multimodal search over 30--40M items (CLIP/VLLM, YOLO/RT-DETR, diffusion try-on) on AWS.
+  \item \textbf{fulcrum.}\ (CTO \& Co-Founder, Jul 2026 --) agentic market simulation\,\,·\,\,\textbf{endorphind} (Founding SDE, part-time, Jan 2026 --) generative video.
+\end{itemize}
+
+% ---------- skills ----------
+\section{Skills}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{10pt}}Y@{}}
+  Research & PyTorch, TensorFlow, Transformers, GCNs, contrastive learning, EEG/fNIRS/IMU signal processing, AlphaFold 3 \\
+  Quantum \& maths & PennyLane, Qiskit, Cirq; linear algebra, graph signal processing, probabilistic modelling \\
+  Engineering & Python, Go, C/C++, TypeScript, MATLAB, ROS 2, PostgreSQL, AWS, Docker, Kubernetes \\
+\end{tabularx}
+
+\section{Honours}
+KIIT Merit Scholarship (rank under 1,000).
+
+\end{document}

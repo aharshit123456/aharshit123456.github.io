@@ -723,7 +723,7 @@ export default function Portfolio() {
                 &nbsp;&nbsp;def __init__(self):<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;self.role = "Founding SDE & System Architect"<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;self.location = "India"<br />
-                &nbsp;&nbsp;&nbsp;&nbsp;self.education = "B.Tech CSE @ KIIT (9.3 CGPA)"<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;self.education = "B.Tech CSE @ KIIT (8.9 CGPA)"<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;self.loves = ["Building Scalable Systems", "AI/ML", "Hajime no Ippo"]<br />
                 <br />
                 &nbsp;&nbsp;def goals(self):<br />
@@ -1436,6 +1436,13 @@ export default function Portfolio() {
                   <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
                     <a href="#" onClick={(e) => { e.preventDefault(); openResumeTab(); }} className="blog-link">Resume.pdf (View)</a>
                     <a href="resume.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
+                  </div>
+                </div>
+                <div className="blog-item">
+                  <span className="date">--</span>
+                  <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); openTab('resume-academic', 'Resume (Academic).pdf', <iframe src="resume-academic.pdf#toolbar=0" style={{ width: '100%', height: '100%', border: 'none' }}></iframe>, true); }} className="blog-link">Resume-Academic.pdf (View)</a>
+                    <a href="resume-academic.pdf" download className="blog-link" title="Download PDF"><i className="fas fa-download"></i></a>
                   </div>
                 </div>
                 <div className="blog-item">

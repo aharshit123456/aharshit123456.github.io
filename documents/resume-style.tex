@@ -1,0 +1,52 @@
+% Shared look for the one-page resumes (resume-industry.tex, resume-academic.tex).
+% Each resume \input{}s this, then sets its own PDF metadata with \hypersetup.
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=0.42in,bottom=0.38in,left=0.55in,right=0.55in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink, pdfauthor={Harshit Agarwal}}
+
+% ---------- type ----------
+\setmainfont{Avenir Next}[
+  UprightFont = * Regular,
+  BoldFont = * Demi Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Demi Bold Italic]
+\newfontfamily\headingfont{Avenir Next}[UprightFont = * Demi Bold]
+
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{accent}{HTML}{1F5FA8}
+\definecolor{muted}{HTML}{5B6573}
+\definecolor{rule}{HTML}{C9D2DD}
+\color{ink}
+
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\linespread{1.04}
+
+% ---------- sections ----------
+\titleformat{\section}{\headingfont\color{accent}\fontsize{10.5}{12}\selectfont\addfontfeature{LetterSpace=8}}{}{0pt}{\MakeUppercase}[{\color{rule}\vspace{1.5pt}\hrule height 0.6pt}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+% ---------- entries ----------
+% \role{Organisation}{Title}{Location}{Dates}
+\newcommand{\role}[4]{%
+  \vspace{3.2pt}%
+  \begin{tabularx}{\linewidth}{@{}Y r@{}}
+    {\bfseries #1}\,\,{\color{muted}|}\,\,{\color{accent}#2} & {\small\color{muted}#3\,\,·\,\,#4}
+  \end{tabularx}\par\vspace{0.6pt}}
+
+\setlist[itemize]{before=\raggedright, leftmargin=11pt, label={\color{accent}\scriptsize\raisebox{0.6pt}{\textbullet}}, nosep, itemsep=1.2pt, topsep=1pt}
+\newcommand{\entrysep}{\vspace{1pt}}
+\newcommand{\pub}[2]{\item #1 {\color{muted}\,·\,#2}}

@@ -1,0 +1,78 @@
+% Harshit Agarwal: one-page industry resume (served as /resume.pdf).
+% Build: documents/build.sh
+\input{resume-style}
+\hypersetup{pdftitle={Harshit Agarwal - Resume}, pdfsubject={Full-Stack Architect: Backend, Infrastructure and AI Systems},
+  pdfkeywords={Harshit Agarwal, aharshit123456, full-stack architect, backend, infrastructure, AI systems, FastAPI, AWS, Terraform}}
+
+\begin{document}
+\small
+
+% ---------- header ----------
+\begin{center}
+  {\headingfont\fontsize{24}{26}\selectfont Harshit Agarwal}\\[3pt]
+  {\color{accent}\fontsize{10.5}{12}\selectfont Full-Stack Architect\,\,·\,\,Backend, Infrastructure \& AI Systems}\\[5pt]
+  {\footnotesize\color{muted}
+  {\color{accent}\faEnvelope}\,\href{mailto:aharshit123456@gmail.com}{aharshit123456@gmail.com}\quad
+  {\color{accent}\faGlobe}\,\href{https://www.aharshit123456.space}{aharshit123456.space}\quad
+  {\color{accent}\faLinkedin}\,\href{https://www.linkedin.com/in/aharshit123456/}{aharshit123456}\quad
+  {\color{accent}\faGithub}\,\href{https://github.com/aharshit123456}{aharshit123456}\quad
+  {\color{accent}\faPen}\,\href{https://www.aharshit123456.space/blog}{engineering blog}\quad
+  {\color{accent}\faMapMarker*}\,Bengaluru, India}
+\end{center}
+\vspace{-3pt}
+
+% ---------- experience ----------
+\section{Experience}
+
+\role{FamCARE}{Lead Full-Stack Architect \& Engineering Lead}{Bengaluru}{Feb 2026 -- Present}
+\begin{itemize}
+  \item Own the platform of an in-home care marketplace end to end across 8 repositories (\textbf{1,470+ PRs authored}). Backend: FastAPI on raw SQL via asyncpg, \textbf{1,400+ API routes, 400+ migrations, \textasciitilde7,000 tests}; one Docker image runs the API, scheduler, monitor and migration roles on ECS Fargate.
+  \item Booking engine as a transition-table state machine under row locks, with geofence and face/OTP guards; idempotent payment webhooks keyed on event IDs plus a 5-minute reconciler; advisory-locked batch assignment, Redis pub/sub fan-out and a \textbf{CP-SAT} roster optimiser.
+  \item Imported hand-built AWS into \textbf{Terraform} (\textasciitilde120 resources) until plan showed zero changes and zero forced replacements; staging on shared ALB path rules; S3/DynamoDB remote state.
+  \item Ran three production postmortems: fixed Postgres pool exhaustion (\textbf{231} unbounded pool calls, timeouts at every layer, pool 5\,$\to$\,25, autoscaling on DB connections), an ECS service-discovery outage, and an OOM (payload 27\,MB\,$\to$\,0.5\,MB).
+  \item Built a monitor with \textbf{37 checks every 60\,s} (probes, SQL business invariants, traffic checks sized from 270k ALB requests, latency budgets at 1.4× the 7-day p90) that pages the engineer who owns the failing area.
+  \item LLM voice agent on LiveKit (Silero VAD, ElevenLabs, Gemini) that only writes sequence-numbered drafts; eval set grown from 12 to 100+ cases at \textasciitilde{\footnotesize\faRupeeSign}\,9 per interview. Live support-call captions (Exotel $\to$ WebSocket $\to$ Sarvam STT) at \textasciitilde1\,s latency behind HMAC capability URLs, with no new service.
+  \item Test and release tooling: \textbf{270 YAML scenarios} on real Postgres with \texttt{now()} frozen in Python and SQL; a 686-image golden-screen suite with an \texttt{LD\_PRELOAD} clock shim and coverage-based test selection; Shorebird OTA pipeline (found macOS runners were 41\% of CI spend on 6\% of minutes).
+\end{itemize}
+
+\role{shoppin'}{Founding ML Engineer (AI/Infra)}{Gurugram}{Dec 2024 -- Nov 2025}
+\begin{itemize}
+  \item Multimodal fashion search over \textbf{30--40M catalogue items} (CLIP/DINOv2 embeddings, diffusion try-on on SageMaker); trained a YOLO clothing detector on DeepFashion2 (491K images), ModaNet, Fashionpedia and Colorful Fashion merged into one taxonomy.
+  \item Imported production into Terraform and moved the EKS cluster from India to the US \textbf{in one day} with zero resources rebuilt by hand; split the pipeline into queues with a dead-letter queue and Kubernetes cron pods.
+  \item Scraper engine with a reader per source (Shopify \texttt{products.json}, REST, XML, HTML) and an LLM only for ambiguous fields, normalising \textbf{200+ partner stores} into one table, then cropping and embedding garments into a vector DB.
+\end{itemize}
+
+% ---------- open source ----------
+\section{Open Source}
+\begin{itemize}
+  \item \textbf{maximhq/bifrost}{\color{muted}\,·\,Go LLM gateway, 10k\,{\scriptsize\faStar}}\,\,\href{https://github.com/maximhq/bifrost/pull/8528}{\color{accent}\#8528}: resolve key aliases before governance so allowed-model lists, budgets and rate limits apply to aliased requests.\,\,\href{https://github.com/maximhq/bifrost/pull/8492}{\color{accent}\#8492}: deterministic pricing when datasheet rows collide, so billed prices stop drifting between syncs.
+  \item \textbf{permissionlesstech/bitchat-android}{\color{muted}\,·\,mesh chat, 8k\,{\scriptsize\faStar}}\,\,\href{https://github.com/permissionlesstech/bitchat-android/pull/743}{\color{accent}\#743}: added the missing Schnorr signature verification on incoming geohash Nostr events.
+  \item \textbf{gaitSetPy}{\color{muted}\,·\,maintainer}: concurrent dataset downloads, optional-PyTorch model loading and multi-modal loaders; packaged on \href{https://github.com/conda-forge/staged-recipes/pull/31158}{\color{accent}conda-forge}.
+\end{itemize}
+
+% ---------- also building ----------
+\section{Also Building}
+\begin{itemize}
+  \item \textbf{Kurukuru (CosQ)}\,\,{\color{muted}|}\,\,{\color{accent}backend and app, end to end.} A campus ride-sharing game on one Go binary (\textasciitilde12.6k lines + 5.6k test lines): compare-and-set trip lifecycle, race-tested WebSocket hub, \texttt{SKIP LOCKED} job queue, Supabase JWKS auth, PostGIS fog of war on geohash-8 tiles; Flutter client with a custom voxel map.
+  \item \textbf{fulcrum.}\,\,{\color{muted}|}\,\,{\color{accent}CTO \& Co-Founder, Jul 2026 --.} seesaw: concurrent research agents on Groq feeding one go/no-go verdict.\,\,\textbf{endorphind}\,\,{\color{muted}|}\,\,{\color{accent}Founding SDE, part-time, Jan 2026 --.} Generative video pipelines and custom ComfyUI nodes.
+  \item \textbf{SMLab, NISER}\,\,{\color{muted}|}\,\,{\color{accent}Research Intern, May -- Nov 2024.} Vue 3 + rosbridge dashboard over 114 ROS 2 topics for an autonomous two-wheeler, and iOS apps streaming LiDAR, IMU and GPS over TCP.
+\end{itemize}
+
+% ---------- skills ----------
+\section{Skills}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{10pt}}Y@{}}
+  Languages & Python, Go, TypeScript, Dart, SQL, Swift, C \\
+  Backend \& data & FastAPI, asyncpg, Go net/http, PostgreSQL/PostGIS, Redis, WebSockets, Flutter, React, Next.js \\
+  Infrastructure & AWS (ECS Fargate, ALB, Aurora, EKS, Lambda, SageMaker), Terraform, Docker, Kubernetes, GitHub Actions, Prometheus, Sentry \\
+  AI / ML & PyTorch, CLIP/DINOv2, YOLO, LiveKit, Gemini, ElevenLabs, faster-whisper, OR-Tools CP-SAT \\
+\end{tabularx}
+
+% ---------- education ----------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+  {\bfseries KIIT, Bhubaneswar}\,\,{\color{muted}|}\,\,{\color{accent}B.Tech, Computer Science \& Engineering}\,\,{\color{muted}· CGPA 8.9/10} & {\small\color{muted}2027}
+\end{tabularx}\par\vspace{2pt}
+{\color{muted}Two peer-reviewed papers (Springer, AIP):} \href{https://scholar.google.com/citations?user=VSiAoGoAAAAJ&hl=en}{\color{accent}Google Scholar}
+
+\end{document}
