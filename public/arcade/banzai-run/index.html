@@ -670,6 +670,10 @@ function boot(d){ if(d&&typeof d.best==='number'){best=Math.max(best,d.best);bes
 try{ if(window.claude&&window.claude.hot){ window.claude.hot.snapshot&&window.claude.hot.snapshot(snap);
   window.claude.hot.ready?window.claude.hot.ready(boot):boot(window.claude.hot.data||{}); } else boot({}); }
 catch(e){ boot({}); }
+// --- HUD broadcast to parent frame (Space Cadet side panel) ---
+try{ if(window.parent && window.parent!==window){
+  setInterval(function(){ try{ window.parent.postMessage({__pb:1,score:score,balls:balls,state:state},'*'); }catch(e){} }, 200);
+} }catch(e){}
 })();
 </script>
 

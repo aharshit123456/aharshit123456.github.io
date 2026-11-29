@@ -337,6 +337,10 @@ cv.addEventListener('pointerdown',()=>{if(state==='launch')charging=true;});cv.a
 
 function boot(){renderWheels();updateRivals();if(TEST){try{runHeadlessTest();}catch(err){diag.style.display='block';diag.textContent='ERR '+(err&&err.message);}draw();return;}loop();}
 try{if(window.claude&&window.claude.hot){window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({best}));window.claude.hot.ready?window.claude.hot.ready(boot):boot();}else boot();}catch(e){boot();}
+// --- HUD broadcast to parent frame (Space Cadet side panel) ---
+try{ if(window.parent && window.parent!==window){
+  setInterval(function(){ try{ window.parent.postMessage({__pb:1,score:score,balls:balls,state:state},'*'); }catch(e){} }, 200);
+} }catch(e){}
 })();
 </script>
 
