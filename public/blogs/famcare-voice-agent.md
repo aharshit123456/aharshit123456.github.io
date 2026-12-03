@@ -173,10 +173,30 @@ The biggest levers are on the speech side. Pre-rendering the fixed greeting and 
 The call depends on three outside AI providers at once. We assumed each one would fail, and decided in advance what the parent would experience when it did:
 
 *   **LLM:** a chain of models and keys, best first. Each Gemini model is tried on both API keys before we drop to a weaker one, and Amazon Nova on Bedrock waits behind them all. A model that answers "quota exhausted" is marked unavailable and skipped on later turns, so every turn doesn't wait on it. It gets probed again in the background, like a circuit breaker.
-*   **Speech:** Sarvam sits behind ElevenLabs, for both STT and TTS.
+*   **Speech:** Sarvam, an Indian speech AI company, sits behind ElevenLabs for both listening and speaking (details below).
 *   **Running out of credit:** a small scheduled function checks the main speech account every 15 minutes and publishes how much is left as a metric. A quota is the one outage you can see coming.
 *   **All speech down:** the call degrades to text. The agent's replies show up as chat and the parent can type. The app is told through participant attributes so it can show the right UI.
 *   **Our own backend down:** the interview carries on and the manual form still works. Nothing is lost that the parent can't type.
+
+### The Sarvam backup
+
+Sarvam takes over when ElevenLabs fails, for example when its credit runs out. These are the settings:
+
+| Job | Sarvam model | Settings |
+|---|---|---|
+| Hear the parent | Saaras v4 (`saaras:v4`) | Indian English (`en-IN`), streaming |
+| Speak to the parent | Bulbul v4 Flash (`bulbul:v4-flash`) | Indian English (`en-IN`), voice `simran_en_conversation` |
+
+Both run through LiveKit's Sarvam plugin (1.8.11). A fallback adapter makes the switch for that call and checks ElevenLabs again later. Listening and speaking switch separately, so one can fail without moving the other. Each switch writes one log line with the provider's name and none of the conversation. The backup is tuned for English only. This isn't just theory: real calls have run out of ElevenLabs credit and switched to Sarvam.
+
+We use Sarvam in two other places, with settings that fit each job:
+
+| Job | Sarvam model | Settings |
+|---|---|---|
+| Live captions on support calls | Saaras v3 Realtime (`saaras:v3-realtime`) | Detects the language, phone audio at 8 kHz, ends a sentence after half a second of silence |
+| Transcripts after a support call | Saaras v4, as a batch job | Detects the language, labels two speakers |
+
+Live captions need speed, so they use the realtime model. After a call there's time, so the batch job can also work out who said what. [The captions post](/blog/famcare-live-call-captions) covers that in full.
 
 > [!WARNING]
 > **A billing error that would have hung up on parents.** When a speech-to-text account ran out of credit, the framework did what it was designed to do. It recreated the failed stream every half second and closed the whole session after the fourth unrecoverable error. A billing problem would have ended the call mid-sentence. We wrote the failing test first, then made the worker mark STT as down and stop the recreate loop, so typed answers and the agent's voice carry on.
@@ -187,7 +207,7 @@ Timeouts taught us the same lesson. The fallback layer gave each model 5 seconds
 
 Even goodbye can fail. In testing, the model sometimes ended the call without saying a word. So the goodbye is now an argument to the one tool it has: code speaks it, with a fixed line if the model leaves it blank.
 
-Two operational surprises belong here too. Our first prototype borrowed an API key from our website chatbot, and the two competed for the same quota; each service now has its own keys, plus a fallback key. And deploys can cut calls: Fargate gives a stopping task at most two minutes, and a call can run longer, so a deploy has to drain workers before replacing them. A plain restart isn't enough for long-lived sessions.
+Two operational surprises belong here too. Our first prototype borrowed an API key from our website chatbot, and the two competed for the same quota; the voice agent now has its own Gemini key, plus a fallback key. And deploys can cut calls: Fargate gives a stopping task at most two minutes, and a call can run longer, so a deploy has to drain workers before replacing them. A plain restart isn't enough for long-lived sessions.
 
 ## Privacy, built in from the start
 
@@ -221,7 +241,7 @@ The same pattern could go further than forms. A voice that listens well could be
 
 ---
 
-*Stack: Flutter, FastAPI, Postgres, Python, LiveKit Agents 1.8, Silero VAD, ElevenLabs (Scribe v2 Realtime, Flash v2.5), Gemini 3.5 Flash-Lite, Sarvam (Saaras v4, Bulbul v4 Flash), Amazon Nova on Bedrock, AWS ECS Fargate. Updated December 2026. Prices are public list prices as of November 2026.*
+*Stack: Flutter, FastAPI, Postgres, Python, LiveKit Agents 1.8, Silero VAD, ElevenLabs (Scribe v2 Realtime, Flash v2.5), Gemini 3.5 Flash-Lite, Sarvam (Saaras v4, Saaras v3 Realtime, Bulbul v4 Flash), Amazon Nova on Bedrock, AWS ECS Fargate. Updated December 2026. Prices are public list prices as of November 2026.*
 
 ## More from Building FamCare
 
