@@ -7,7 +7,7 @@ Ask a parent to type "what helps calm your baby down?" into a phone held in one 
 Our answer was to keep the model on the read side of the system. It can listen, ask and propose. It can never save.
 
 <div class="stat-row">
-  <div class="stat"><div class="stat-num">~3 min</div><div class="stat-label">per interview, in English, Hindi or Hinglish</div></div>
+  <div class="stat"><div class="stat-num">~3 min</div><div class="stat-label">per interview, from a phone</div></div>
   <div class="stat"><div class="stat-num">~₹9</div><div class="stat-label">per interview (about $0.10) at list prices</div></div>
   <div class="stat"><div class="stat-num">75%</div><div class="stat-label">of that cost is speech, not the LLM</div></div>
   <div class="stat"><div class="stat-num">0</div><div class="stat-label">new write paths into the child's record</div></div>
@@ -55,13 +55,17 @@ The parent taps *Start talking* in the app. Our backend opens a session, mints a
 
 Inside the worker is the cascade. Voice activity detection (VAD) and a turn detector decide when the parent has finished speaking, which matters more than it sounds: cut in too early and the agent interrupts; wait too long and it feels sluggish. A streaming speech-to-text (STT) model transcribes, an LLM decides what to say next, and a text-to-speech (TTS) model says it.
 
-| Stage | What we run |
-|---|---|
-| End of speech | Silero VAD + turn detector |
-| Speech-to-text | ElevenLabs Scribe v2 |
-| Interviewer LLM | Gemini |
-| Text-to-speech | ElevenLabs Flash |
-| Extractor LLM (silent) | transcript → draft fields |
+| Stage | What we run | What stands behind it |
+|---|---|---|
+| End of speech | Silero VAD + LiveKit's multilingual turn detector | n/a |
+| Speech-to-text | ElevenLabs Scribe v2 Realtime | Sarvam Saaras v4, then typing |
+| Interviewer LLM | Gemini 3.5 Flash-Lite | second API key, Gemini 3.1 Flash-Lite, then Amazon Nova on Bedrock |
+| Text-to-speech | ElevenLabs Flash v2.5 | Sarvam Bulbul v4 Flash, then on-screen text |
+| Extractor LLM (silent) | Gemini 3.5 Flash-Lite | second API key, two more Gemini models, then Amazon Nova on Bedrock |
+
+The worker is Python on LiveKit Agents 1.8, in one container with 1 vCPU and 2 GB of memory on Fargate. The turn-detection models are baked into the image, so a fresh worker doesn't download them mid-call. Two settings keep it feeling quick: the agent starts preparing a reply before it is certain the parent has finished, and the Gemini models run with minimal thinking.
+
+One surprise was language. Parents mix Hindi and English, so we began by letting the transcriber detect the language by itself. In testing it heard hesitant English as Russian. Now each call pins its language. We run English only for now and keep the Hindi and Hinglish paths in the code.
 
 We chose the cascade because every stage can be swapped out and every stage has a fallback. The text between stages is also something we can redact, log the shape of, and test.
 
@@ -76,7 +80,7 @@ The backend also owns the admin-editable questions and the validation. The worke
 
 ## Split the model that talks from the model that writes
 
-There are two LLM roles. The **interviewer** runs the conversation: one question at a time, warm, short. It has no tools and can't save anything. After every parent turn, a separate **extractor** reads the redacted transcript and produces a structured draft of the Passport fields. It runs out of band, so the parent never waits on it.
+There are two LLM roles. The **interviewer** runs the conversation: one question at a time, warm, short. Its only tool ends the call, and it can't save anything. After every parent turn, a separate **extractor** reads the redacted transcript and produces a structured draft of the Passport fields. It runs out of band, so the parent never waits on it.
 
 <figure>
   <div class="diagram">
@@ -102,6 +106,12 @@ The extractor follows rules in its prompt. The backend checks the same rules aga
 *   Phrases are kept verbatim, in the parent's language.
 *   "She's about two" becomes an age. It never becomes an invented date of birth.
 *   Allergies and outdoor permissions are always drafts. The parent confirms them on the next screen, every time.
+
+### From free text to answer cards
+
+The first version wrote two blocks of free text. The newer one fills **cards**: favourite toys, what calms the child, what to do when food is refused. The extractor picks options from a catalogue that admins can edit. If a parent names something that isn't listed, some cards keep it as the parent's own item, and the rest send it to *needs review*. The parent's exact phrase stays next to the choice, so the caregiver gets a quick answer and the real words.
+
+Structured answers brought a quieter failure: a model returns valid output that is almost empty. No error is raised, so a normal fallback never starts. We now treat a nearly empty answer to a long conversation as a failure and ask the next model. Late in a call, and for the final draft, we compare the first two models that answer and keep the one with more usable cards. The second call has a strict time limit, so it can never cost us the first answer.
 
 The design we rejected was letting the agent fill the form with tool calls. It's the obvious LLM design, and it puts the model on the write path. A wrong tool call would be a wrong record that a caregiver might act on before anyone noticed.
 
@@ -135,7 +145,7 @@ Before picking a model we wrote an eval set of synthetic transcripts that encode
 
 That was a first screening run, one pass each. Cost is per whole interview, including speech.
 
-Two readings mattered more than the totals. The first is **direction**. Nova Lite scored the same as Haiku, but its failure was guessing a tag that wasn't said. That's the unsafe direction, so it was out despite being the cheapest. A score that treats "missed a detail" and "invented an allergy" as one point each is hiding the only thing you care about. The second is **shared failures**. Several models paraphrased the food phrase, which points at the prompt rather than any one model. So we fixed the prompt instead of shopping for a model.
+Two readings mattered more than the totals. The first is **direction**. Nova Lite scored the same as Haiku, but its failure was guessing a tag that wasn't said. That's the unsafe direction, so it couldn't be our main extractor, despite being the cheapest of the close scorers. A score that treats "missed a detail" and "invented an allergy" as one point each is hiding the only thing you care about. The second is **shared failures**. Several models paraphrased the food phrase, which points at the prompt rather than any one model. So we fixed the prompt instead of shopping for a model.
 
 Twelve synthetic cases, one run each, is a screen, not a benchmark; a model can pass or fail it by chance. So the rule since then has been that every bug found in the wild becomes an eval case before it gets fixed. The suite has grown from 12 cases to over 100, across extraction, structured preferences and guardrails. Evals call real models, so they run before every prompt or model change rather than in CI. The unit tests need no network, and those do run in CI.
 
@@ -162,8 +172,9 @@ The biggest levers are on the speech side. Pre-rendering the fixed greeting and 
 
 The call depends on three outside AI providers at once. We assumed each one would fail, and decided in advance what the parent would experience when it did:
 
-*   **LLM:** a chain of models and keys, best first, then a second key, then optionally a different cloud (Bedrock). A model that answers "quota exhausted" is marked unavailable and skipped on later turns, so every turn doesn't wait on it. It gets probed again in the background, like a circuit breaker.
-*   **Speech:** a second speech vendor sits behind the first, for both STT and TTS.
+*   **LLM:** a chain of models and keys, best first. Each Gemini model is tried on both API keys before we drop to a weaker one, and Amazon Nova on Bedrock waits behind them all. A model that answers "quota exhausted" is marked unavailable and skipped on later turns, so every turn doesn't wait on it. It gets probed again in the background, like a circuit breaker.
+*   **Speech:** Sarvam sits behind ElevenLabs, for both STT and TTS.
+*   **Running out of credit:** a small scheduled function checks the main speech account every 15 minutes and publishes how much is left as a metric. A quota is the one outage you can see coming.
 *   **All speech down:** the call degrades to text. The agent's replies show up as chat and the parent can type. The app is told through participant attributes so it can show the right UI.
 *   **Our own backend down:** the interview carries on and the manual form still works. Nothing is lost that the parent can't type.
 
@@ -171,6 +182,10 @@ The call depends on three outside AI providers at once. We assumed each one woul
 > **A billing error that would have hung up on parents.** When a speech-to-text account ran out of credit, the framework did what it was designed to do. It recreated the failed stream every half second and closed the whole session after the fourth unrecoverable error. A billing problem would have ended the call mid-sentence. We wrote the failing test first, then made the worker mark STT as down and stop the recreate loop, so typed answers and the agent's voice carry on.
 
 The general lesson: retry logic in a framework is designed for transient errors. A permanent error (no credit, revoked key) needs to be recognised and routed to a degraded mode, or the retries themselves become the outage.
+
+Timeouts taught us the same lesson. The fallback layer gave each model 5 seconds by default. Gemini rejects any request deadline under 10 seconds, so every reply failed before a model even tried. Each attempt now gets 15 seconds. When you stack one vendor's defaults on another's, check that they agree.
+
+Even goodbye can fail. In testing, the model sometimes ended the call without saying a word. So the goodbye is now an argument to the one tool it has: code speaks it, with a fixed line if the model leaves it blank.
 
 Two operational surprises belong here too. Our first prototype borrowed an API key from our website chatbot, and the two competed for the same quota; each service now has its own keys, plus a fallback key. And deploys can cut calls: Fargate gives a stopping task at most two minutes, and a call can run longer, so a deploy has to drain workers before replacing them. A plain restart isn't enough for long-lived sessions.
 
@@ -195,17 +210,18 @@ New behaviour arrives the same way. When we introduced structured preferences (p
 ## What I'd reuse
 
 *   **Put the LLM on the read side.** Let it propose; let a human or deterministic code decide; re-check its rules on the server. Your worst case becomes a draft nobody saves.
-*   **Split talking from writing.** A conversational model with no tools, plus a silent extractor whose output is validated, is easier to reason about than one agent that does both.
+*   **Split talking from writing.** A conversational model that can't write, plus a silent extractor whose output is validated, is easier to reason about than one agent that does both.
 *   **Order async results by sequence number, not arrival time.** It fixes out-of-order drafts and makes retries idempotent at once.
 *   **Score evals by failure direction.** An invented allergy and a missed nuance are not the same kind of wrong.
 *   **Cost the whole pipeline before choosing the model.** In voice, speech dominates, so buy LLM quality.
 *   **Design the degraded modes up front**, and treat permanent errors differently from transient ones.
+*   **Treat a suspiciously empty answer as a failure.** Valid output isn't the same as useful output.
 
 The same pattern could go further than forms. A voice that listens well could become a private place for a parent to talk through caring for their child, with a human expert one tap away when real advice is needed. The rule would stay the same: the model listens and proposes; people decide.
 
 ---
 
-*Stack: Flutter, FastAPI, Postgres, LiveKit Agents, ElevenLabs, Gemini, Amazon Bedrock, AWS ECS Fargate. Prices are public list prices as of November 2026.*
+*Stack: Flutter, FastAPI, Postgres, Python, LiveKit Agents 1.8, Silero VAD, ElevenLabs (Scribe v2 Realtime, Flash v2.5), Gemini 3.5 Flash-Lite, Sarvam (Saaras v4, Bulbul v4 Flash), Amazon Nova on Bedrock, AWS ECS Fargate. Updated December 2026. Prices are public list prices as of November 2026.*
 
 ## More from Building FamCare
 

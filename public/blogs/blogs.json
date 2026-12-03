@@ -387,6 +387,7 @@
     "slug": "famcare-voice-agent",
     "title": "A Voice Agent That Only Drafts",
     "date": "2026-11-16",
+    "updated": "2026-12-03",
     "author": "Harshit Agarwal",
     "file": "/blogs/famcare-voice-agent.md",
     "description": "How I built FamCare's voice agent: parents talk for three minutes, an LLM drafts the Baby Passport, and nothing is saved until a parent confirms it.",
