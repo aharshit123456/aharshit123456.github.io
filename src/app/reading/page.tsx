@@ -19,7 +19,8 @@ const DATA_URL =
 type Note = { type: string; text: string; page: string; date: string };
 type Book = { title: string; author: string | null; kind: string; notes?: Note[] };
 type Watched = { title: string; channel: string; url: string; field: string; date: string; note: string };
-type Shelf = { reading: (Book & { at: number; total: number | null; unit: string })[]; finished: Book[]; watched?: Watched[] };
+type Shelf = {
+  notebook?: Book[]; reading: (Book & { at: number; total: number | null; unit: string })[]; finished: Book[]; watched?: Watched[] };
 
 async function getShelf(): Promise<Shelf | null> {
   if (!DATA_URL) return null;
@@ -159,6 +160,26 @@ export default async function ReadingPage() {
               </React.Fragment>
             ))}
           </p>
+        )}
+
+        {(shelf?.notebook ?? []).length > 0 && (
+          <section>
+            <h2 className={styles.date}>
+              <span className={styles.underline}>
+                <Ink seed={13}>From the old notebooks.</Ink>
+              </span>
+            </h2>
+            {shelf?.notebook?.map((book, i) => (
+              <p key={book.title}>
+                <Ink seed={500 + i}>{'On'}</Ink>
+                <span className={styles.underline}>
+                  <Ink seed={520 + i}>{book.title}</Ink>
+                </span>
+                <Ink seed={540 + i}>{`${by(book.author)}, not yet read through —`}</Ink>
+                <Marginalia notes={book.notes} seed={600 + i * 40} />
+              </p>
+            ))}
+          </section>
         )}
 
         {manga.length > 0 && (

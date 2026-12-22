@@ -1,38 +1,47 @@
 /* one scanned leaf of a working notebook: crowded, slanted, corrected */
+/* the whole screen is the leaf: one column on a phone, an open spread on anything wider */
 .desk {
+  display: flex;
+  flex-direction: column;
   align-self: stretch;
   width: 100%;
   min-height: 100vh;
-  padding: 14px 8px 56px;
-  background: #2a2927;
-}
-
-.back {
-  display: block;
-  max-width: 720px;
-  margin: 0 auto 8px;
-  font-family: var(--hurried), cursive;
-  font-size: 22px;
-  color: #d8d5cd;
-  text-decoration: none;
-}
-
-.sheet {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 34px 18px 70px 30px;
+  min-height: 100dvh;
   color: #262422;
-  font-family: var(--hand), cursive;
-  font-size: 31px;
-  line-height: 1.34;
   background-color: #e6e4df;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .2 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 40% 12% at 78% 22%, rgba(120, 100, 60, 0.12), transparent 70%),
     radial-gradient(ellipse 30% 18% at 8% 80%, rgba(90, 80, 60, 0.13), transparent 70%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 5%, transparent 94%, rgba(0, 0, 0, 0.1));
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 4%, transparent 97%, rgba(0, 0, 0, 0.08));
+}
+
+.back {
+  align-self: flex-start;
+  padding: 10px clamp(16px, 4vw, 64px) 0;
+  font-family: var(--hurried), cursive;
+  font-size: 22px;
+  color: #5a554e;
+  text-decoration: none;
+}
+
+.sheet {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px clamp(16px, 4vw, 64px) 48px;
+  font-family: var(--hand), cursive;
+  font-size: clamp(24px, 1vw + 19px, 34px);
+  line-height: 1.34;
+  columns: 440px;
+  column-gap: clamp(48px, 6vw, 110px);
+  column-rule: 2px solid rgba(38, 36, 34, 0.22);
   overflow-wrap: anywhere;
+}
+
+.sheet h1,
+.sheet h2 {
+  break-after: avoid;
 }
 
 .sheet p,
@@ -155,9 +164,10 @@
 }
 
 @media (max-width: 560px) {
-  .sheet {
-    font-size: 25px;
-    padding-left: 18px;
-    padding-right: 10px;
+  .sheet p {
+    text-indent: 1.2em;
+  }
+  .sheet .date {
+    font-size: 1.15em;
   }
 }
