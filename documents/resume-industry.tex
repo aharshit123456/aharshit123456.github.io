@@ -26,13 +26,15 @@
 
 \role{FamCARE}{Lead Full-Stack Architect \& Engineering Lead}{Bengaluru}{Feb 2026 -- Present}
 \begin{itemize}
-  \item Own the platform of an in-home care marketplace end to end across 8 repositories (\textbf{1,470+ PRs authored}). Backend: FastAPI on raw SQL via asyncpg, \textbf{1,400+ API routes, 400+ migrations, \textasciitilde7,000 tests}; one Docker image runs the API, scheduler, monitor and migration roles on ECS Fargate.
-  \item Booking engine as a transition-table state machine under row locks, with geofence and face/OTP guards; idempotent payment webhooks keyed on event IDs plus a 5-minute reconciler; advisory-locked batch assignment, Redis pub/sub fan-out and a \textbf{CP-SAT} roster optimiser.
-  \item Imported hand-built AWS into \textbf{Terraform} (\textasciitilde120 resources) until plan showed zero changes and zero forced replacements; staging on shared ALB path rules; S3/DynamoDB remote state.
-  \item Ran three production postmortems: fixed Postgres pool exhaustion (\textbf{231} unbounded pool calls, timeouts at every layer, pool 5\,$\to$\,25, autoscaling on DB connections), an ECS service-discovery outage, and an OOM (payload 27\,MB\,$\to$\,0.5\,MB).
-  \item Built a monitor with \textbf{37 checks every 60\,s} (probes, SQL business invariants, traffic checks sized from 270k ALB requests, latency budgets at 1.4× the 7-day p90) that pages the engineer who owns the failing area.
-  \item LLM voice agent on LiveKit (Silero VAD, ElevenLabs, Gemini) that only writes sequence-numbered drafts; eval set grown from 12 to 100+ cases at \textasciitilde{\footnotesize\faRupeeSign}\,9 per interview. Live support-call captions (Exotel $\to$ WebSocket $\to$ Sarvam STT) at \textasciitilde1\,s latency behind HMAC capability URLs, with no new service.
-  \item Test and release tooling: \textbf{270 YAML scenarios} on real Postgres with \texttt{now()} frozen in Python and SQL; a 686-image golden-screen suite with an \texttt{LD\_PRELOAD} clock shim and coverage-based test selection; Shorebird OTA pipeline (found macOS runners were 41\% of CI spend on 6\% of minutes).
+  \item Own the platform of an in-home care marketplace end to end across 8 repositories (\textbf{1,950+ PRs authored, 1,860+ merged}). Backend: FastAPI on raw SQL via asyncpg, \textbf{2,000+ API routes, 550+ migrations, 10,700+ tests}, on ECS Fargate.
+  \item Booking engine as a transition-table state machine under row locks, with geofence and face/OTP guards; idempotent payment webhooks keyed on event IDs; advisory-locked batch assignment and a \textbf{CP-SAT} roster optimiser.
+  \item Imported hand-built AWS into \textbf{Terraform} (\textasciitilde120 resources) until plan showed zero changes; staging on shared ALB path rules. Later moved the live Postgres writer from Aurora Serverless to a provisioned instance with \textasciitilde3\,s of errors.
+  \item Ran three production postmortems: fixed Postgres pool exhaustion (\textbf{231} unbounded pool calls, pool 5\,$\to$\,25), an ECS service-discovery outage, and an OOM (payload 27\,MB\,$\to$\,0.5\,MB).
+  \item Built a monitor with \textbf{38 checks every 60\,s} (probes, SQL invariants, traffic, latency) that pages the area's owner.
+  \item LLM voice agent on LiveKit (Silero VAD, ElevenLabs, Gemini) that only writes sequence-numbered drafts; eval set grown from 12 to 100+ cases at \textasciitilde{\footnotesize\faRupeeSign}\,9 per interview. Live support-call captions (Exotel $\to$ WebSocket $\to$ Sarvam STT) at \textasciitilde1\,s latency.
+  \item Demand forecast and staffing planner, \textbf{backtested on 117 hub-days} and hub-launch tools that rank where to advertise. Added a 24-hour route cache after tracing \textbf{\textasciitilde525k router calls a day to \textasciitilde1.7k distinct trips}, then live-traffic ETAs.
+  \item Growth: server-side Meta events, a 50/50 price-drop holdout, user-targeted flags, a server-driven year-in-review.
+  \item Test and release tooling: \textbf{270 YAML scenarios} on real Postgres with \texttt{now()} frozen in Python and SQL; a golden-screen suite of \textbf{1,800+ images} with an \texttt{LD\_PRELOAD} clock shim and coverage-based test selection; Shorebird OTA pipeline.
 \end{itemize}
 
 \role{shoppin'}{Founding ML Engineer (AI/Infra)}{Gurugram}{Dec 2024 -- Nov 2025}

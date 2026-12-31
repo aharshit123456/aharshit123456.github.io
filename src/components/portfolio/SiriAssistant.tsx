@@ -21,7 +21,7 @@ export default function SiriAssistant({ batteryLevel, isDarkMode }: { batteryLev
     { text: "Kickboxing bronze medal? I guess you can fight your bugs now." },
     { text: "Hajime no Ippo quote? Still waiting for that Dempsey Roll in your CSS transitions." },
     { text: "You build 'Scalable Systems' but can't scale your sleep schedule?" },
-    { text: "4 repositories for one startup? Someone's a fan of micro-monolith-hell." },
+    { text: "8 repositories for one startup? Someone's a fan of micro-monolith-hell." },
     { text: "Letterboxd link found. Watching 500 movies won't make your UI look like Inception." },
     { text: "Found a link to 'Old Version'. Even your portfolio has a redemption arc." },
     { text: "Undergrad at KIIT? I see you've mastered the art of 'Assignment-Driven Development'." }

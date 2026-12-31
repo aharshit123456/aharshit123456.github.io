@@ -6,7 +6,7 @@ When you order food, the hard part is over once the order is placed. When a fami
 
 This post is my answer from running engineering at FamCare. It's less about clever technology than about the few rules that let boring technology carry the weight.
 
-<div class="stat-row"><div class="stat"><div class="stat-num">1,400+</div><div class="stat-label">API routes, one FastAPI codebase</div></div><div class="stat"><div class="stat-num">400+</div><div class="stat-label">schema migrations, rebuilt and checked in CI</div></div><div class="stat"><div class="stat-num">~7,000</div><div class="stat-label">automated backend tests</div></div><div class="stat"><div class="stat-num">4</div><div class="stat-label">client apps on the same API</div></div></div>
+<div class="stat-row"><div class="stat"><div class="stat-num">2,000+</div><div class="stat-label">API routes, one FastAPI codebase</div></div><div class="stat"><div class="stat-num">550+</div><div class="stat-label">schema migrations, rebuilt and checked in CI</div></div><div class="stat"><div class="stat-num">10,700+</div><div class="stat-label">automated backend tests</div></div><div class="stat"><div class="stat-num">4</div><div class="stat-label">client apps on the same API</div></div></div>
 
 ## A booking is a physical event, not an order
 
@@ -45,7 +45,7 @@ The "one image, four roles" idea is worth stealing. The API, the background sche
 | | S3 | Documents and assets |
 | Outside | Third parties | Payments and webhooks, push (FCM), SMS OTP, email, masked calls, SOS voice conference, CRM and product analytics, LLMs and speech, background checks, face liveness |
 
-The backend is a single FastAPI service in modern Python. It has about a hundred domain packages (bookings, assignment, payments, wallets, pricing, SOS and so on), each split the same way: router, service, repository, models.
+The backend is a single FastAPI service in modern Python. It has more than a hundred domain packages (bookings, assignment, payments, wallets, pricing, SOS and so on), each split the same way: router, service, repository, models.
 
 It talks to Postgres in **raw SQL through asyncpg, with no ORM**. That's a trade-off. You write more SQL by hand, but every query is visible in code review and in the slow-query log exactly as it runs, with nothing generated behind your back. Transactions all go through one helper, so "what's in this transaction?" always has one answer.
 
@@ -201,7 +201,7 @@ When a caregiver presses SOS, the backend opens a live voice conference. The car
 
 ---
 
-*Stack in this post: Python, FastAPI, asyncpg, Postgres (Aurora Serverless v2), Redis, AWS ECS Fargate, Terraform, Flutter with Shorebird, React with Capacitor, Next.js, Sentry, Prometheus, Grafana. Counts are from the backend repository in November 2026.*
+*Stack in this post: Python, FastAPI, asyncpg, Postgres (Aurora Serverless v2), Redis, AWS ECS Fargate, Terraform, Flutter with Shorebird, React with Capacitor, Next.js, Sentry, Prometheus, Grafana. Counts are from the backend repository in December 2026.*
 
 ## More from Building FamCare
 

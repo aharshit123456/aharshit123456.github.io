@@ -252,10 +252,10 @@ const TerminalView: React.FC<TerminalProps> = ({ onCommand, isMobile }) => {
         newLines.push({ text: 'Hi, I\'m Harshit. I enjoy building dynamic, creative products from start to finish. Currently an undergrad at KIIT...', type: 'output' });
         break;
       case 'cat experience.log':
-        newLines.push({ text: '[2026-04] Famcare: Fullstack Lead\n[2026-01] Endorphind: Founding SDE\n[2024-12] Shoppin\': Founding ML Engineer', type: 'output' });
+        newLines.push({ text: '[2026-02] Famcare: Lead Full-Stack Architect\n[2026-01] Endorphind: Founding SDE\n[2024-12] Shoppin\': Founding ML Engineer', type: 'output' });
         break;
       case 'famcare --stats':
-        newLines.push({ text: 'Fetching Famcare Metrics...\n[SUCCESS] 2,000+ req/min handled\n[SUCCESS] 500+ commits across 4 repos\n[STATUS] Scaling like a beast.', type: 'system' });
+        newLines.push({ text: 'Fetching Famcare Metrics...\n[SUCCESS] 2,000+ req/min handled\n[SUCCESS] 3,100+ commits, 1,860+ merged PRs across 8 repos\n[STATUS] Scaling like a beast.', type: 'system' });
         break;
       case 'shoppin --vibe':
         newLines.push({ text: 'Shoppin\' Vibe Check: \n- AI Try-on: 10/10\n- Multimodal Search: Absolute cinema\n- Infrastructure: Built different', type: 'output' });

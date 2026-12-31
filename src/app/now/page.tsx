@@ -27,7 +27,7 @@ export default function NowPage() {
           
           <h2>Current Focus Areas</h2>
           <ul>
-            <li><strong>Founding SDE & Tech Lead @ Famcare:</strong> Scaling full-stack ecosystems, optimizing socket relays, and background caregiver authentication workflows.</li>
+            <li><strong>Lead Full-Stack Architect & Engineering Lead @ FamCare:</strong> Demand forecasting and staffing, tools for opening new hubs, live-traffic travel times, and server-driven app screens.</li>
             <li><strong>AI & Video Engineering @ endorphind:</strong> Building generative lip-sync adaptors (Wan 2.2/2.6, LatentSync) and custom ComfyUI workflows.</li>
             <li><strong>Academic Submissions:</strong> Refining and compiling Parkinson's gait time-series graphs for publication.</li>
           </ul>

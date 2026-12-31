@@ -481,6 +481,7 @@
     "slug": "famcare-system-design",
     "title": "A Care Marketplace on One Boring Backend",
     "date": "2026-11-01",
+    "updated": "2026-12-31",
     "author": "Harshit Agarwal",
     "file": "/blogs/famcare-system-design.md",
     "description": "System design of FamCare's home-care marketplace: one FastAPI backend, four apps, a booking state machine, Terraform import, OTA patches and flags.",

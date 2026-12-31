@@ -5,15 +5,28 @@
 **Website:** [famcare.co.in](https://famcare.co.in)
 
 ## Overview
-Architected and delivered the FamCARE full-stack ecosystem — a FastAPI backend, a Flutter customer app, a Capacitor-based caretaker app, and a Next.js admin dashboard — scaling from zero to production across 4 repositories. Personally authored **679 commits** (~105,000 lines added) as the top contributor on every repo, while mentoring a team of 7 engineering interns who collectively shipped **554 commits** and **113,000+ lines of code** under direct technical guidance.
+Architected and delivered the FamCARE full-stack ecosystem — a FastAPI backend, a Flutter customer app, a Capacitor-based caretaker app, a Next.js admin dashboard, an LLM voice agent and the Terraform behind them — scaling from zero to production across 8 repositories. Between February and December 2026 I authored **3,100+ commits** and **1,950+ pull requests** (1,860+ merged), as the top contributor on the backend, customer app and admin dashboard, while mentoring a team of 7 engineering interns.
 
 ## Key Accomplishments
-* **Architected and delivered** the FamCARE full-stack ecosystem — a **FastAPI backend**, a **Flutter** customer app, a **Capacitor**-based caretaker app, and a **Next.js** admin dashboard — scaling from zero to production across **4 repositories**. Personally authored **679 commits** (~105,000 lines added) as the top contributor on every repo.
+* **Architected and delivered** the FamCARE full-stack ecosystem — a **FastAPI backend**, a **Flutter** customer app, a **Capacitor**-based caretaker app, and a **Next.js** admin dashboard — scaling from zero to production, with one backend of **2,000+ API routes**, **550+ migrations** and **10,700+ tests** behind all of them.
 * **Led system design and core technical architecture** as the founding engineer, setting the technical direction for the platform from inception.
-* **Mentored and led a team of 7 engineering interns**, hand-holding them through codebase ramp-up, code reviews, and best practices — the team collectively shipped **554 commits** and **113,000+ lines of code** across the same 4 repos under direct technical guidance.
+* **Mentored and led a team of 7 engineering interns**, hand-holding them through codebase ramp-up, code reviews, and best practices.
 * **Engineered a high-throughput API architecture**, verified via custom stress testing to handle **2,000+ requests/minute** and **100 concurrent users** with a **100% success rate** for core operational flows.
-* **Engineered a modular monolith architecture** with **25+ decoupled services** designed for the **Strangler Pattern**, managing complex **Order/Booking** flows, **Razorpay** payments, and a multi-channel notification engine (**FCM**, **Fast2SMS**, **MSG91**).
+* **Engineered a modular monolith architecture** with **110+ domain packages** designed for the **Strangler Pattern**, managing complex **Order/Booking** flows, **Razorpay** payments, and a multi-channel notification engine (**FCM**, **Fast2SMS**, **MSG91**).
 * **Optimized operational velocity**, reducing deployment cycles by **70%** through **Fastlane CI/CD** (confirmed in both the Flutter and Capacitor apps) and automating caregiver background checks via **SpringVerify**, while maintaining sub-second **WebSocket**-based real-time tracking.
+* **Built an LLM voice agent** on LiveKit that turns a three-minute conversation into a draft care profile a parent must approve, with an eval suite of **100+ cases** and backup providers for speech and language models.
+* **Made every screen agree on who can take a booking**, with one shared eligibility module and **270 YAML scenarios** run on a real Postgres database.
+* **Built the release safety net**: **1,800+ golden images** of the customer app, Shorebird over-the-air patches, and a monitor running **38 checks every 60 seconds** that tags the engineer who owns the failing area.
+
+---
+
+## Latest Work (December 2026)
+* **Demand forecast and staffing planner**: shows how many caregivers each hub needs by day and time, **backtested on 117 hub-days**, with a planner for where to expand next.
+* **Opening a new hub**: tools that find nearby families, choose an offer, raise support calls and rank where to advertise, with an opening date that depends on enough caregivers being ready.
+* **Travel times that know about traffic**: a 24-hour route cache, added after tracing about 525,000 router calls a day to about 1,700 distinct trips, then live-traffic times learned by area, weekday and hour.
+* **A year-in-review "slam book"** for each child, where the server sends every word, layout and animation, so the story can change without an app release.
+* **Measuring growth honestly**: server-side Meta conversion events and a **50/50 holdout test** for dynamic price drops.
+* **Database move**: switched the live Postgres writer from Aurora Serverless to a provisioned instance with about 3 seconds of errors.
 
 ---
 
@@ -29,7 +42,7 @@ Architected and delivered the FamCARE full-stack ecosystem — a FastAPI backend
     </div>
     <div class="cute-stat-card">
       <span class="cute-stat-emoji">🚀</span>
-      <span class="cute-stat-value">679</span>
+      <span class="cute-stat-value">3,100+</span>
       <span class="cute-stat-label">Personal Commits</span>
     </div>
     <div class="cute-stat-card">
@@ -49,7 +62,7 @@ Architected and delivered the FamCARE full-stack ecosystem — a FastAPI backend
     </div>
     <div class="cute-stat-card">
       <span class="cute-stat-emoji">🧬</span>
-      <span class="cute-stat-value">121</span>
+      <span class="cute-stat-value">550+</span>
       <span class="cute-stat-label">DB Migrations</span>
     </div>
   </div>
@@ -68,7 +81,7 @@ We didn't just build an app—we spawned an entire digital universe! Expand each
       <span class="repo-icon">🧠</span>
       <div class="repo-meta">
         <h3>famcare_sutram</h3>
-        <span class="repo-badge">FastAPI Backend Server • 187 Commits</span>
+        <span class="repo-badge">FastAPI Backend Server • 1,480+ Commits</span>
       </div>
     </summary>
     <div class="repo-details">
@@ -89,7 +102,7 @@ We didn't just build an app—we spawned an entire digital universe! Expand each
       <span class="repo-icon">📱</span>
       <div class="repo-meta">
         <h3>famcare_praja</h3>
-        <span class="repo-badge">Consumer App • Flutter Mobile • 120 Commits</span>
+        <span class="repo-badge">Consumer App • Flutter Mobile • 900+ Commits</span>
       </div>
     </summary>
     <div class="repo-details">

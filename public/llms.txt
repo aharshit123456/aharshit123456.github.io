@@ -25,11 +25,15 @@
 
 ### Famcare — Lead Full-Stack Architect & Engineering Lead (Feb 2026 - Present)
 FamCare is an in-home care marketplace in India (babysitting, elder care) booked by the hour from an app.
-- Architected and delivered the platform from zero to production: one FastAPI + PostgreSQL backend (a modular monolith of about 100 domain packages and 1,400+ API routes) serving four clients (a Flutter customer app, a React + Capacitor caregiver app, a Next.js admin dashboard, and a public live-tracking page).
+- Architected and delivered the platform from zero to production: one FastAPI + PostgreSQL backend (a modular monolith of 110+ domain packages and 2,000+ API routes) serving four clients (a Flutter customer app, a React + Capacitor caregiver app, a Next.js admin dashboard, and a public live-tracking page).
 - Built a voice agent (LiveKit, speech-to-text, LLM extractor) that drafts a child's care profile from a three-minute conversation; nothing is saved until a parent confirms it.
 - Wrote the shared caregiver-eligibility module and a suite of 270 YAML scenarios run against a real Postgres database, so every screen agrees on who can take a booking.
 - Designed price drops for idle caregiver hours and evening flash sales (stored, signed sale records with push notifications and an in-app countdown strip).
-- Imported hand-built AWS production into Terraform with zero drift, set up staging on a shared load balancer, Shorebird over-the-air app patches, in-house feature flags and business-invariant monitoring.
+- Imported hand-built AWS production into Terraform with zero drift, set up staging on a shared load balancer, Shorebird over-the-air app patches, in-house feature flags (including user-targeted ones) and business-invariant monitoring.
+- Built a demand forecast and staffing planner backtested on 117 hub-days, an expansion planner, and tools that plan a hub launch and rank where to advertise.
+- Added live-traffic travel times learned by area, weekday and hour, and a 24-hour route cache.
+- Built a year-in-review story (a child's "slam book") whose words, layout and animation come from the server, server-side Meta conversion events, and a 50/50 holdout test for price drops.
+- Authored 1,950+ pull requests (1,860+ merged) between February and December 2026.
 - **Live Links:**
   - [Google Play Store](https://play.google.com/store/apps/details?id=com.famcare.praja&pcampaignid=web_share)
   - [Apple App Store](https://apps.apple.com/in/app/famcare-caregiver-in-minutes/id6761720384)

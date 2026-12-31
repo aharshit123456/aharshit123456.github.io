@@ -134,7 +134,7 @@ export default function AboutPage() {
 
             <div className="bio-text">
               <p>Hey there! I'm Harshit. I spend my time at the intersection of product engineering and research. Currently leading the technical ecosystem at <strong>Famcare</strong>; before that, I architected visual AI at <strong>shoppin'</strong>.</p>
-              <p>Recently brought FamCare's entire production stack under Terraform — zero-downtime import of live ECS/RDS/ALB infrastructure, stood up an isolated staging environment, and shipped CI/CD — while uncovering and fixing pre-existing security gaps along the way.</p>
+              <p>At FamCare this year I took the platform from its first commit to 2,000+ API routes behind four apps, brought production under Terraform with zero downtime, and built an LLM voice agent. Most recently: a demand forecast that plans staffing, live-traffic travel times, and the tools we use to open a new hub.</p>
               <p>When I'm not coding, you can find me practicing kickboxing or deep-diving into the latest generative AI papers.</p>
               <p>Read my <a href="/resume.pdf">industry resume</a>, the <a href="/resume-visual.pdf">visual one-pager</a>, my <a href="/resume-academic.pdf">academic resume</a>, or my full <a href="/cv.pdf">academic CV</a> (PDF).</p>
             </div>
